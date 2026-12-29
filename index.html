@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- HTTPS: страница не должна тянуть ресурсы по http, иначе браузер ругается на смешанный контент; директива подстрахует, если http-ссылка появится позже -->
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-<title>VoiceIDE — разработка голосом с телефона</title>
-<meta name="description" content="VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.">
-<meta name="keywords" content="VoiceIDE, разработка голосом, голосовое программирование, ИИ-агент, мобильная IDE, Android, pull request, диктовка кода, офлайн-распознавание речи">
+<title>VoiceIDE — код и книги голосом с телефона</title>
+<meta name="description" content="VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.">
+<meta name="keywords" content="VoiceIDE, разработка голосом, голосовое программирование, ИИ-агент, мобильная IDE, Android, pull request, диктовка кода, офлайн-распознавание речи, написание книг, писательские чаты, книги голосом, Markdown, Agent Skills, голосовые команды">
 <meta name="author" content="VoiceIDE">
 <meta name="application-name" content="VoiceIDE">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -21,17 +21,17 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://voiceide.ru/">
 <meta property="og:title" content="VoiceIDE — разработка голосом с телефона">
-<meta property="og:description" content="VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.">
+<meta property="og:description" content="VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.">
 <meta property="og:image" content="https://voiceide.ru/assets/img/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" data-i18n-content="og.image.alt" content="VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода и открытый pull request на экране смартфона">
+<meta property="og:image:alt" data-i18n-content="og.image.alt" content="VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода, открытый pull request и книга на экране смартфона">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VoiceIDE — разработка голосом с телефона">
-<meta name="twitter:description" content="VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.">
+<meta name="twitter:description" content="VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.">
 <meta name="twitter:image" content="https://voiceide.ru/assets/img/og-image.png">
-<meta name="twitter:image:alt" data-i18n-content="og.image.alt" content="VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода и открытый pull request на экране смартфона">
+<meta name="twitter:image:alt" data-i18n-content="og.image.alt" content="VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода, открытый pull request и книга на экране смартфона">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,9 +41,14 @@
       "@id": "https://voiceide.ru/#website",
       "url": "https://voiceide.ru/",
       "name": "VoiceIDE",
-      "description": "VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.",
-      "inLanguage": ["ru", "en"],
-      "publisher": { "@id": "https://voiceide.ru/#organization" }
+      "description": "VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://voiceide.ru/#organization"
+      }
     },
     {
       "@type": "Organization",
@@ -56,7 +61,10 @@
         "width": 512,
         "height": 512
       },
-      "sameAs": ["https://github.com/itmagelab/VoiceIDE", "https://t.me/iTmagelab"],
+      "sameAs": [
+        "https://github.com/itmagelab/VoiceIDE",
+        "https://t.me/iTmagelab"
+      ],
       "contactPoint": [
         {
           "@type": "ContactPoint",
@@ -65,7 +73,10 @@
           "email": "i@itmage.ru",
           "telephone": "+79937707071",
           "url": "https://voiceide.ru/#contacts",
-          "availableLanguage": ["ru", "en"]
+          "availableLanguage": [
+            "ru",
+            "en"
+          ]
         }
       ]
     },
@@ -73,12 +84,18 @@
       "@type": "WebPage",
       "@id": "https://voiceide.ru/#webpage",
       "url": "https://voiceide.ru/",
-      "name": "VoiceIDE — разработка голосом с телефона",
-      "description": "VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.",
+      "name": "VoiceIDE — код и книги голосом с телефона",
+      "description": "VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.",
       "inLanguage": "ru",
-      "isPartOf": { "@id": "https://voiceide.ru/#website" },
-      "about": { "@id": "https://voiceide.ru/#app" },
-      "primaryImageOfPage": { "@id": "https://voiceide.ru/#primaryimage" }
+      "isPartOf": {
+        "@id": "https://voiceide.ru/#website"
+      },
+      "about": {
+        "@id": "https://voiceide.ru/#app"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://voiceide.ru/#primaryimage"
+      }
     },
     {
       "@type": "ImageObject",
@@ -86,38 +103,50 @@
       "url": "https://voiceide.ru/assets/img/og-image.png",
       "width": 1200,
       "height": 630,
-      "caption": "Экраны приложения VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода и pull request"
+      "caption": "Экраны VoiceIDE: чаты, ревью, pull request и работа над книгой"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://voiceide.ru/#app",
       "name": "VoiceIDE",
       "url": "https://voiceide.ru/",
-      "description": "VoiceIDE — мобильное приложение для разработки: описывайте задачи голосом, получайте готовый план, проверяйте изменения и создавайте pull request.",
+      "description": "VoiceIDE — приложение для кода и книг голосом: опишите задачу или главу, проверьте изменения и отправьте в GitHub только то, что одобрили.",
       "applicationCategory": "DeveloperApplication",
-      "applicationSubCategory": "Мобильная среда разработки",
+      "applicationSubCategory": "Мобильная среда разработки и письма",
       "operatingSystem": "Android 8.0 и новее",
-      "softwareVersion": "0.46.0",
-      "inLanguage": ["ru", "en"],
+      "softwareVersion": "0.56.0",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
       "image": "https://voiceide.ru/assets/img/icon-512.png",
       "screenshot": [
         "https://voiceide.ru/assets/img/01-tasks.png",
         "https://voiceide.ru/assets/img/02-new-task.png",
         "https://voiceide.ru/assets/img/03-task-chat.png",
         "https://voiceide.ru/assets/img/04-review-diff.png",
-        "https://voiceide.ru/assets/img/05-pull-request.png"
+        "https://voiceide.ru/assets/img/05-pull-request.png",
+        "https://voiceide.ru/assets/img/08-writing-chat.png",
+        "https://voiceide.ru/assets/img/09-book.png",
+        "https://voiceide.ru/assets/img/10-chapter.png"
       ],
       "featureList": [
-        "Диктовка задач голосом",
-        "Офлайн-распознавание речи на устройстве",
-        "Обсуждение плана изменений с ИИ-агентом",
-        "Выбор ИИ-модели для задачи",
-        "Проверка изменений по файлам",
-        "Создание ветки и pull request в GitHub"
+        "Диктовка задач и заметок голосом",
+        "Офлайн-распознавание речи на телефоне",
+        "План и сборка изменений вместе с ИИ",
+        "Выбор ИИ-модели и ветки проекта",
+        "Проверка изменений по файлам и публикация pull request",
+        "Книги и статьи голосом: заметки, главы и правки с подтверждением",
+        "Чат команд и уведомления",
+        "Навыки для агента (Agent Skills)"
       ],
       "downloadUrl": "https://github.com/itmagelab/VoiceIDE/releases/latest",
-      "author": { "@id": "https://voiceide.ru/#organization" },
-      "publisher": { "@id": "https://voiceide.ru/#organization" },
+      "author": {
+        "@id": "https://voiceide.ru/#organization"
+      },
+      "publisher": {
+        "@id": "https://voiceide.ru/#organization"
+      },
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -129,14 +158,16 @@
       "@type": "FAQPage",
       "@id": "https://voiceide.ru/#faq",
       "inLanguage": "ru",
-      "isPartOf": { "@id": "https://voiceide.ru/#webpage" },
+      "isPartOf": {
+        "@id": "https://voiceide.ru/#webpage"
+      },
       "mainEntity": [
         {
           "@type": "Question",
           "name": "Сколько стоит VoiceIDE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Приложение бесплатное: доступ к закрытому тестированию выдаётся по запросу автора. Если вы запускаете собственный сервер, понадобится ключ к выбранному ИИ-провайдеру и аккаунт GitHub."
+            "text": "Приложение бесплатное: доступ к тестированию выдаётся по запросу. Для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub."
           }
         },
         {
@@ -144,31 +175,31 @@
           "name": "Какие телефоны поддерживаются?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Android 8.0 или новее с микрофоном и современным процессором (ARM64). Большинство современных смартфонов подходят без ограничений."
+            "text": "Android 8.0 или новее. Подойдёт почти любой современный смартфон с микрофоном."
           }
         },
         {
           "@type": "Question",
-          "name": "Можно ли диктовать задачи без интернета?",
+          "name": "Можно ли диктовать без интернета?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Голосовая модель скачивается на телефон один раз, дальше распознавание речи идёт офлайн, и аудио никуда не отправляется. Интернет нужен только для работы ИИ-агента и GitHub."
+            "text": "Да. Скачайте голосовую модель один раз — дальше распознавание работает без интернета. Сеть нужна только для ИИ и GitHub."
           }
         },
         {
           "@type": "Question",
-          "name": "Может ли ИИ-агент изменить код без моего ведома?",
+          "name": "Может ли ИИ изменить код без моего ведома?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения в приложении."
+            "text": "Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения."
           }
         },
         {
           "@type": "Question",
-          "name": "Что нужно, чтобы развернуть свой сервер?",
+          "name": "Что нужно для своего сервера?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, а безопасное HTTPS-соединение для внешних подключений настраивается автоматически."
+            "text": "Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, HTTPS настраивается автоматически."
           }
         },
         {
@@ -176,7 +207,23 @@
           "name": "Как получить доступ к приложению?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Напишите автору удобным способом — все контакты собраны в разделе «Контакты». Вам пришлют ссылку на сборку и помогут подключить первый репозиторий."
+            "text": "Напишите автору удобным способом — контакты в разделе «Контакты». Вам пришлют ссылку на сборку и помогут подключить первый проект."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли писать книги и статьи?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В меню + New выберите Book — книга будет храниться в вашем репозитории. Наговаривайте заметки, собирайте их в главы и просите ИИ помочь с правками: ничего не меняется без вашего подтверждения."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что ещё умеет VoiceIDE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Управлять приложением голосом в чате команд, присылать уведомления о готовых планах и изменениях, подключать навыки для агента и выбирать ветку проекта."
           }
         }
       ]
@@ -203,13 +250,14 @@
       <img class="brand-mark" src="assets/img/icon-512.png" width="40" height="40" alt="VoiceIDE">
       <span class="brand-text">
         <span class="brand-name">VoiceIDE</span>
-        <span class="brand-tag" data-i18n="brand.tag">Разработка голосом прямо с телефона</span>
+        <span class="brand-tag" data-i18n="brand.tag">Код и книги голосом</span>
       </span>
     </a>
 
     <nav class="nav" data-i18n-attr="aria-label:a11y.sections" aria-label="Разделы">
       <a href="#how" data-i18n="nav.how">Как это работает</a>
       <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#writing" data-i18n="nav.writing">Книги</a>
       <a href="#screens" data-i18n="nav.screens">Скриншоты</a>
       <a href="#install" data-i18n="nav.install">Запуск</a>
       <a href="#faq" data-i18n="nav.faq">Вопросы</a>
@@ -231,12 +279,12 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.badge">Задача → План → Правки → Pull Request</span></p>
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.badge">Голосом — код, правки, книги</span></p>
         <h1>
-          <span data-i18n="hero.title.a">Пишите код голосом</span>
+          <span data-i18n="hero.title.a">Пишите код и книги голосом</span>
           <span class="accent" data-i18n="hero.title.b">— прямо с телефона.</span>
         </h1>
-        <p class="lead" data-i18n="hero.lead">VoiceIDE поручает задачи ИИ-агенту, следит за ходом работы и показывает наглядные изменения по каждому файлу. Код попадает в репозиторий только после вашего одобрения.</p>
+        <p class="lead" data-i18n="hero.lead">VoiceIDE помогает писать код и книги голосом, показывает, что изменилось, и ничего не отправляет без вашего согласия.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#install" data-i18n="hero.cta.primary">Получить доступ</a>
           <a class="btn btn-ghost" href="#screens" data-i18n="hero.cta.secondary">Смотреть скриншоты</a>
@@ -244,15 +292,15 @@
         <ul class="hero-facts">
           <li><span class="chip chip-orange">Android 8.0+</span></li>
           <li><span class="chip chip-aqua" data-i18n="hero.fact1">офлайн-диктовка</span></li>
-          <li><span class="chip chip-blue" data-i18n="hero.fact2">полный контроль изменений</span></li>
-          <li><span class="chip chip-green" data-i18n="hero.fact3">безопасное подключение</span></li>
+          <li><span class="chip chip-purple" data-i18n="hero.fact4">книги и статьи</span></li>
+          <li><span class="chip chip-blue" data-i18n="hero.fact2">контроль изменений</span></li>
         </ul>
       </div>
 
       <div class="hero-visual">
         <div class="phone phone-main">
           <div class="phone-screen">
-            <img src="assets/img/01-tasks.png" width="1080" height="2424" fetchpriority="high" decoding="async" data-i18n-alt="alt.tasks" alt="Список чатов">
+            <img src="assets/img/01-tasks.png" width="1080" height="2424" fetchpriority="high" decoding="async" data-i18n-alt="alt.tasks" alt="Список чатов: код и книги">
           </div>
         </div>
         <div class="phone phone-back phone-back-left">
@@ -262,7 +310,7 @@
         </div>
         <div class="phone phone-back phone-back-right">
           <div class="phone-screen">
-            <img src="assets/img/03-task-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.chat" alt="Чат с результатом работы агента и кнопкой проверки изменений">
+            <img src="assets/img/08-writing-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.writing" alt="Писательский чат: помощник предлагает структуру книги">
           </div>
         </div>
       </div>
@@ -274,7 +322,7 @@
       <header class="section-head">
         <p class="section-kicker" data-i18n="how.kicker">Простой сценарий</p>
         <h2 data-i18n="how.title">Пять шагов от идеи до готового PR</h2>
-        <p class="section-lead" data-i18n="how.lead">ИИ-агент пишет код в изолированном окружении. Каждая правка и отправка изменений выполняются только по вашей команде.</p>
+        <p class="section-lead" data-i18n="how.lead">ИИ-агент пишет код в изолированном окружении. Изменения отправляются только по вашей команде./p>
       </header>
 
       <div class="how-grid">
@@ -283,35 +331,35 @@
             <span class="step-num">01</span>
             <div>
               <h3 data-i18n="how.s1.title">Подключите репозиторий</h3>
-              <p data-i18n="how.s1.text">Авторизуйтесь через GitHub и выберите проект — публичный или приватный.</p>
+              <p data-i18n="how.s1.text">Войдите через GitHub и выберите проект.</p>
             </div>
           </li>
           <li class="step" data-reveal>
             <span class="step-num">02</span>
             <div>
               <h3 data-i18n="how.s2.title">Опишите задачу</h3>
-              <p data-i18n="how.s2.text">Надиктуйте задачу голосом или напишите текстом. Выберите режим: составить план изменений или сразу писать код.</p>
+              <p data-i18n="how.s2.text">Надиктуйте или напишите задачу. Выберите план или сразу сборку. Для книги выберите Book в меню + New.</p>
             </div>
           </li>
           <li class="step" data-reveal>
             <span class="step-num">03</span>
             <div>
               <h3 data-i18n="how.s3.title">Следите за ходом работы</h3>
-              <p data-i18n="how.s3.text">Вы в реальном времени видите статус выполнения задачи и список файлов, над которыми работает ИИ.</p>
+              <p data-i18n="how.s3.text">Следите за статусом и файлами, с которыми работает агент.</p>
             </div>
           </li>
           <li class="step" data-reveal>
             <span class="step-num">04</span>
             <div>
               <h3 data-i18n="how.s4.title">Проверьте изменения</h3>
-              <p data-i18n="how.s4.text">Изучите разницу в коде: примите изменения, попросите агента доработать результат или оставьте комментарий.</p>
+              <p data-i18n="how.s4.text">Примите правки, попросите доработать или оставьте замечание.</p>
             </div>
           </li>
           <li class="step" data-reveal>
             <span class="step-num">05</span>
             <div>
               <h3 data-i18n="how.s5.title">Создайте PR</h3>
-              <p data-i18n="how.s5.text">Подтвердите отправку, и приложение автоматически создаст ветку и готовый pull request на GitHub.</p>
+              <p data-i18n="how.s5.text">Подтвердите отправку — приложение создаст ветку и pull request.</p>
             </div>
           </li>
         </ol>
@@ -353,7 +401,7 @@
 <span class="c-prompt">$</span> voiceide pr create
 <span class="c-ok">✓</span> pull request <span class="c-num">#42</span> → master</pre>
           </div>
-          <p class="terminal-note" data-i18n="how.note">Вы можете сначала обсудить пошаговый план изменений, а затем запустить написание кода в один клик.</p>
+          <p class="terminal-note" data-i18n="how.note">Можно сначала обсудить план, а потом запустить написание кода в один клик.</p>
         </div>
       </div>
     </div>
@@ -363,50 +411,83 @@
     <div class="container">
       <header class="section-head">
         <p class="section-kicker" data-i18n="features.kicker">Возможности</p>
-        <h2 data-i18n="features.title">Всё необходимое для разработки на ходу</h2>
-        <p class="section-lead" data-i18n="features.lead">Управляйте процессом с экрана смартфона. Все изменения, коммиты и pull request создаются в вашем проекте под вашей учётной записью.</p>
+        <h2 data-i18n="features.title">Что умеет VoiceIDE</h2>
+        <p class="section-lead" data-i18n="features.lead">Простые вещи, которые помогают работать с кодом и книгой прямо с телефона.</p>
       </header>
 
       <div class="cards">
         <article class="card" data-reveal>
           <span class="card-icon card-orange" aria-hidden="true">●</span>
           <h3 data-i18n="features.1.title">Удобная диктовка</h3>
-          <p data-i18n="features.1.text">Надиктуйте новую задачу, правку или комментарий к файлу. Текст расшифровки можно отредактировать перед отправкой.</p>
+          <p data-i18n="features.1.text">Говорите вместо печати. Текст можно поправить перед отправкой.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-aqua" aria-hidden="true">●</span>
-          <h3 data-i18n="features.2.title">Речь без интернета</h3>
-          <p data-i18n="features.2.text">Распознавание голоса работает прямо на телефоне. Аудио никуда не отправляется и не сохраняется на серверах.</p>
+          <h3 data-i18n="features.2.title">Работает без интернета</h3>
+          <p data-i18n="features.2.text">Голос распознаётся прямо на телефоне. Аудио никуда не отправляется.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-blue" aria-hidden="true">●</span>
-          <h3 data-i18n="features.3.title">Обсуждение плана</h3>
-          <p data-i18n="features.3.text">Агент проанализирует проект и предложит пошаговый план изменений. Обсудите его голосом перед тем, как писать код.</p>
+          <h3 data-i18n="features.3.title">План и сборка</h3>
+          <p data-i18n="features.3.text">Сначала обсудите план с ИИ, а потом запустите изменения.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-purple" aria-hidden="true">●</span>
-          <h3 data-i18n="features.4.title">Выбор модели</h3>
-          <p data-i18n="features.4.text">Выбирайте подходящую ИИ-модель для каждой задачи — настройки сохранятся на протяжении всего обсуждения.</p>
+          <h3 data-i18n="features.4.title">Модель и ветка</h3>
+          <p data-i18n="features.4.text">Выберите ИИ-модель и ветку проекта под задачу.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-yellow" aria-hidden="true">●</span>
-          <h3 data-i18n="features.5.title">Контроль в реальном времени</h3>
-          <p data-i18n="features.5.text">Следите за каждым действием ИИ-агента. Пароли, ключи доступа и личные данные автоматически скрываются в логах.</p>
+          <h3 data-i18n="features.5.title">Видно каждый шаг</h3>
+          <p data-i18n="features.5.text">Следите за работой агента и файлами, которые он меняет.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-green" aria-hidden="true">●</span>
-          <h3 data-i18n="features.6.title">Удобное ревью</h3>
-          <p data-i18n="features.6.text">Проверяйте изменения по каждому файлу отдельно: принимайте правки, просите переделать или пишите замечания.</p>
+          <h3 data-i18n="features.6.title">Удобная проверка</h3>
+          <p data-i18n="features.6.text">Принимайте изменения по файлам, просите доработать или пишите замечание.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-orange" aria-hidden="true">●</span>
-          <h3 data-i18n="features.7.title">Умный контекст</h3>
-          <p data-i18n="features.7.text">Агент помнит всю историю обсуждения и предыдущих правок, продолжая работу в рамках одной сессии.</p>
+          <h3 data-i18n="features.7.title">Книги и статьи</h3>
+          <p data-i18n="features.7.text">Наговаривайте заметки, собирайте главы и правьте книгу вместе с ИИ.</p>
         </article>
         <article class="card" data-reveal>
           <span class="card-icon card-blue" aria-hidden="true">●</span>
-          <h3 data-i18n="features.8.title">Никаких сюрпризов</h3>
-          <p data-i18n="features.8.text">Новые ветки и pull request создаются только после вашего одобрения. Автоматических изменений в основной ветке нет.</p>
+          <h3 data-i18n="features.8.title">Всё под контролем</h3>
+          <p data-i18n="features.8.text">Изменения и правки книги применяются только после вашего подтверждения.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-kicker" data-i18n="writing.kicker">Книги и статьи</p>
+        <h2 data-i18n="writing.title">Книга голосом: от заметки до главы</h2>
+        <p class="section-lead" data-i18n="writing.lead">Наговаривайте мысли, а VoiceIDE сохранит их в проект, поможет с оглавлением и предложит правки. Вы подтверждаете каждое изменение.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-reveal>
+          <span class="card-icon card-orange" aria-hidden="true">●</span>
+          <h3 data-i18n="writing.1.title">Создайте книгу</h3>
+          <p data-i18n="writing.1.text">Выберите проект и ветку. Книга или статья будет храниться в вашем репозитории в Markdown.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card-icon card-aqua" aria-hidden="true">●</span>
+          <h3 data-i18n="writing.2.title">Наговаривайте заметки</h3>
+          <p data-i18n="writing.2.text">Нажмите New note и говорите. Текст сохранится в проект и попадёт в поток заметок.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card-icon card-blue" aria-hidden="true">●</span>
+          <h3 data-i18n="writing.3.title">Собирайте главы</h3>
+          <p data-i18n="writing.3.text">Откройте книгу, читайте и правьте главы или попросите ИИ предложить структуру и текст.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card-icon card-green" aria-hidden="true">●</span>
+          <h3 data-i18n="writing.4.title">Всё под вашим контролем</h3>
+          <p data-i18n="writing.4.text">ИИ показывает правки карточкой. Примените их, только если согласны.</p>
         </article>
       </div>
     </div>
@@ -417,29 +498,49 @@
       <header class="section-head">
         <p class="section-kicker" data-i18n="screens.kicker">Интерфейс</p>
         <h2 data-i18n="screens.title">Как это выглядит на телефоне</h2>
-        <p class="section-lead" data-i18n="screens.lead">Интерфейс мобильного приложения на экране смартфона.</p>
+        <p class="section-lead" data-i18n="screens.lead">Экраны приложения: чаты, ревью, публикация и работа над книгой.</p>
       </header>
 
       <div class="gallery">
         <figure class="shot" data-reveal>
-          <div class="shot-frame"><img src="assets/img/01-tasks.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.tasks" alt="Список чатов"></div>
-          <figcaption data-i18n="screens.1.text">Список чатов: статус работы агента и открытые pull request.</figcaption>
+          <div class="shot-frame"><img src="assets/img/01-tasks.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.tasks" alt="Список чатов: код и книги"></div>
+          <figcaption data-i18n="screens.1.text">Список чатов: обычные чаты и книги.</figcaption>
         </figure>
         <figure class="shot" data-reveal>
-          <div class="shot-frame"><img src="assets/img/02-new-task.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.newTask" alt="Новый чат: описание, выбор проекта, модели и режима"></div>
-          <figcaption data-i18n="screens.2.text">Новый чат: опишите задачу голосом или текстом, выберите проект, модель и режим.</figcaption>
+          <div class="shot-frame"><img src="assets/img/02-new-task.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.newTask" alt="Новый чат: описание задачи и выбор проекта"></div>
+          <figcaption data-i18n="screens.2.text">Новый чат: опишите задачу и выберите проект.</figcaption>
         </figure>
         <figure class="shot" data-reveal>
-          <div class="shot-frame"><img src="assets/img/03-task-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.chat" alt="Чат с результатом работы агента и кнопкой проверки изменений"></div>
-          <figcaption data-i18n="screens.3.text">Чат с агентом: результат работы и переход к проверке изменений кнопкой Review.</figcaption>
+          <div class="shot-frame"><img src="assets/img/03-task-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.chat" alt="Чат с агентом: результат работы и проверка изменений"></div>
+          <figcaption data-i18n="screens.3.text">Чат с агентом: результат, коммит и проверка.</figcaption>
         </figure>
         <figure class="shot" data-reveal>
           <div class="shot-frame"><img src="assets/img/04-review-diff.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.review" alt="Проверка изменений по файлам"></div>
-          <figcaption data-i18n="screens.4.text">Просмотр изменений по файлам: принять файл целиком или попросить доработку.</figcaption>
+          <figcaption data-i18n="screens.4.text">Проверка изменений по файлам.</figcaption>
         </figure>
         <figure class="shot" data-reveal>
           <div class="shot-frame"><img src="assets/img/05-pull-request.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.pr" alt="Открытый pull request"></div>
-          <figcaption data-i18n="screens.5.text">Открытый pull request и возможность продолжить работу в том же чате.</figcaption>
+          <figcaption data-i18n="screens.5.text">Открытый pull request и продолжение работы.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame"><img src="assets/img/06-new-menu.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.newMenu" alt="Меню + New: чат или книга"></div>
+          <figcaption data-i18n="screens.6.text">Меню + New: чат или книга.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame"><img src="assets/img/07-new-book.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.newBook" alt="Новая книга: выбор проекта, ветки и модели"></div>
+          <figcaption data-i18n="screens.7.text">Новая книга: проект, ветка и модель.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame"><img src="assets/img/08-writing-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.writing" alt="Писательский чат: помощник предлагает структуру книги"></div>
+          <figcaption data-i18n="screens.8.text">Помощник предлагает структуру книги.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame"><img src="assets/img/09-book.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.book" alt="Оглавление книги"></div>
+          <figcaption data-i18n="screens.9.text">Оглавление книги из вашей ветки.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal>
+          <div class="shot-frame"><img src="assets/img/10-chapter.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.chapter" alt="Глава книги: чтение и правка"></div>
+          <figcaption data-i18n="screens.10.text">Глава книги: читайте, правьте или спросите ИИ.</figcaption>
         </figure>
       </div>
     </div>
@@ -486,7 +587,7 @@ podman compose up --detach</pre>
 
       <p class="note" data-reveal>
         <span data-i18n="install.note.a">Приложение находится в стадии закрытого тестирования. Напишите автору, чтобы получить ссылку на скачивание.</span>
-        <span class="note-version" data-i18n="install.note.b">Актуальная версия — v0.46.0.</span>
+        <span class="note-version" data-i18n="install.note.b">Актуальная версия — v0.56.0.</span>
         <a class="note-link" href="https://github.com/itmagelab/VoiceIDE/releases/latest" data-i18n="install.note.releases">Скачать последнюю версию на GitHub</a>
       </p>
     </div>
@@ -501,27 +602,27 @@ podman compose up --detach</pre>
       <div class="cards cards-3">
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.1.title">Защита данных</h3>
-          <p data-i18n="privacy.1.text">Все ключи доступа надежно шифруются. При отключении учетной записи все данные полностью удаляются.</p>
+          <p data-i18n="privacy.1.text">Ключи доступа зашифрованы. При отключении аккаунта данные удаляются.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.2.title">Ваш голос не пишется</h3>
-          <p data-i18n="privacy.2.text">Мы не храним и не передаем записи вашего голоса. Офлайн-распознавание происходит прямо на смартфоне.</p>
+          <p data-i18n="privacy.2.text">Аудио не хранится и не отправляется. Распознавание идёт на телефоне.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.3.title">Полный контроль</h3>
-          <p data-i18n="privacy.3.text">ИИ-агент работает в изолированном окружении. Ни одно изменение не попадет в проект без вашего подтверждения.</p>
+          <p data-i18n="privacy.3.text">ИИ работает в изолированном окружении. Без вашего подтверждения ничего не меняется.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.4.title">Защита от утечек</h3>
-          <p data-i18n="privacy.4.text">Все пароли и ключи доступа автоматически скрываются в отчетах. История ваших запросов остается конфиденциальной.</p>
+          <p data-i18n="privacy.4.text">Пароли и ключи скрываются в логах, история запросов остаётся конфиденциальной.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.5.title">Безопасная песочница</h3>
-          <p data-i18n="privacy.5.text">Действия ИИ-агента ограничены только безопасными командами. Проект защищен от вредоносного кода.</p>
+          <p data-i18n="privacy.5.text">Агент может выполнять только безопасные команды, проект защищён.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="privacy.6.title">Ваш аккаунт</h3>
-          <p data-i18n="privacy.6.text">Все коммиты, ветки и pull request создаются строго под вашей учетной записью GitHub и только в выбранном проекте.</p>
+          <p data-i18n="privacy.6.text">Коммиты, ветки и pull request создаются под вашим GitHub и только в выбранном проекте.</p>
         </article>
       </div>
     </div>
@@ -532,33 +633,41 @@ podman compose up --detach</pre>
       <header class="section-head">
         <p class="section-kicker" data-i18n="faq.kicker">Частые вопросы</p>
         <h2 data-i18n="faq.title">Частые вопросы и ответы</h2>
-        <p class="section-lead" data-i18n="faq.lead">Коротко о стоимости, поддерживаемых устройствах и приватности.</p>
+        <p class="section-lead" data-i18n="faq.lead">Коротко о стоимости, устройствах, приватности и работе с книгой.</p>
       </header>
 
       <div class="cards cards-3">
         <article class="card" data-reveal>
           <h3 data-i18n="faq.1.q">Сколько стоит VoiceIDE?</h3>
-          <p data-i18n="faq.1.a">Приложение бесплатное: доступ к закрытому тестированию выдаётся по запросу автора. Если вы запускаете собственный сервер, понадобится ключ к выбранному ИИ-провайдеру и аккаунт GitHub.</p>
+          <p data-i18n="faq.1.a">Приложение бесплатное: доступ к тестированию выдаётся по запросу. Для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.2.q">Какие телефоны поддерживаются?</h3>
-          <p data-i18n="faq.2.a">Android 8.0 или новее с микрофоном и современным процессором (ARM64). Большинство современных смартфонов подходят без ограничений.</p>
+          <p data-i18n="faq.2.a">Android 8.0 или новее. Подойдёт почти любой современный смартфон с микрофоном.</p>
         </article>
         <article class="card" data-reveal>
-          <h3 data-i18n="faq.3.q">Можно ли диктовать задачи без интернета?</h3>
-          <p data-i18n="faq.3.a">Да. Голосовая модель скачивается на телефон один раз, дальше распознавание речи идёт офлайн, и аудио никуда не отправляется. Интернет нужен только для работы ИИ-агента и GitHub.</p>
+          <h3 data-i18n="faq.3.q">Можно ли диктовать без интернета?</h3>
+          <p data-i18n="faq.3.a">Да. Скачайте голосовую модель один раз — дальше распознавание работает без интернета. Сеть нужна только для ИИ и GitHub.</p>
         </article>
         <article class="card" data-reveal>
-          <h3 data-i18n="faq.4.q">Может ли ИИ-агент изменить код без моего ведома?</h3>
-          <p data-i18n="faq.4.a">Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения в приложении.</p>
+          <h3 data-i18n="faq.4.q">Может ли ИИ изменить код без моего ведома?</h3>
+          <p data-i18n="faq.4.a">Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения.</p>
         </article>
         <article class="card" data-reveal>
-          <h3 data-i18n="faq.5.q">Что нужно, чтобы развернуть свой сервер?</h3>
-          <p data-i18n="faq.5.a">Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, а безопасное HTTPS-соединение для внешних подключений настраивается автоматически.</p>
+          <h3 data-i18n="faq.5.q">Что нужно для своего сервера?</h3>
+          <p data-i18n="faq.5.a">Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, HTTPS настраивается автоматически.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.6.q">Как получить доступ к приложению?</h3>
-          <p data-i18n="faq.6.a">Напишите автору удобным способом — все контакты собраны в разделе «Контакты». Вам пришлют ссылку на сборку и помогут подключить первый репозиторий.</p>
+          <p data-i18n="faq.6.a">Напишите автору удобным способом — контакты в разделе «Контакты». Вам пришлют ссылку на сборку и помогут подключить первый проект.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3 data-i18n="faq.7.q">Можно ли писать книги и статьи?</h3>
+          <p data-i18n="faq.7.a">Да. В меню + New выберите Book — книга будет храниться в вашем репозитории. Наговаривайте заметки, собирайте их в главы и просите ИИ помочь с правками: ничего не меняется без вашего подтверждения.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3 data-i18n="faq.8.q">Что ещё умеет VoiceIDE?</h3>
+          <p data-i18n="faq.8.a">Управлять приложением голосом в чате команд, присылать уведомления о готовых планах и изменениях, подключать навыки для агента и выбирать ветку проекта.</p>
         </article>
       </div>
     </div>
@@ -597,8 +706,8 @@ podman compose up --detach</pre>
   <section class="section cta-section" id="cta">
     <div class="container">
       <div class="cta-box" data-reveal>
-        <h2 data-i18n="cta.title">Опишите задачу голосом — код напишет ИИ</h2>
-        <p data-i18n="cta.text">Подключите VoiceIDE к своему проекту и пишите код на ходу. План, генерация, проверка и создание PR — в едином удобном интерфейсе.</p>
+        <h2 data-i18n="cta.title">Опишите задачу или главу голосом</h2>
+        <p data-i18n="cta.text">Подключите VoiceIDE к своему проекту и пишите код или книгу на ходу. План, генерация, ревью, правки глав и публикация — в едином интерфейсе./p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="#install" data-i18n="cta.primary">Как подключить</a>
           <a class="btn btn-outline btn-lg" href="https://github.com/itmagelab/VoiceIDE" data-i18n="cta.secondary">Репозиторий на GitHub</a>
@@ -617,15 +726,16 @@ podman compose up --detach</pre>
         <img class="brand-mark" src="assets/img/icon-512.png" width="36" height="36" alt="VoiceIDE">
         <span class="brand-text">
           <span class="brand-name">VoiceIDE</span>
-          <span class="brand-tag" data-i18n="footer.tag">Разработка голосом прямо с телефона</span>
+          <span class="brand-tag" data-i18n="footer.tag">Код и книги голосом с телефона</span>
         </span>
       </a>
-      <p class="footer-copy" data-i18n="footer.copy">Голосовая разработка приложений: от идеи до готового pull request.</p>
+      <p class="footer-copy" data-i18n="footer.copy">Голосовая разработка и книги: от идеи до готового pull request и рукописи./p>
     </div>
     <nav class="footer-col" data-i18n-attr="aria-label:a11y.sections" aria-label="Разделы">
       <h2 class="footer-head" data-i18n="footer.col1">Разделы</h2>
       <a href="#how" data-i18n="nav.how">Как это работает</a>
       <a href="#features" data-i18n="nav.features">Возможности</a>
+      <a href="#writing" data-i18n="nav.writing">Книги</a>
       <a href="#screens" data-i18n="nav.screens">Скриншоты</a>
       <a href="#install" data-i18n="nav.install">Запуск</a>
       <a href="#faq" data-i18n="nav.faq">Вопросы</a>
@@ -637,7 +747,7 @@ podman compose up --detach</pre>
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p>© 2026 VoiceIDE · v0.46.0</p>
+    <p>© 2026 VoiceIDE · v0.56.0</p>
     <p class="made-by">
       <span class="made-badge">
         <svg class="made-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">

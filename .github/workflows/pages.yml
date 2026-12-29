@@ -21,6 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate screenshots manifest
+        run: python3 tools/screenshots/gen.py check
+
       - uses: actions/configure-pages@v5
 
       # раскладываем в корень репозитория только файлы сайта,

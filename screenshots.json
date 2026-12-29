@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-29",
+  "description": "Единый список экранов VoiceIDE, которые показываются на сайте voiceide.ru. Будущие скриншоты добавляются сюда, затем снимаются через tools/screenshots/gen.py и публикуются вместе с обновлением сайта.",
+  "site": {
+    "baseUrl": "https://voiceide.ru/",
+    "imageDir": "assets/img",
+    "html": "index.html",
+    "i18n": "assets/main.js",
+    "sitemap": "sitemap.xml"
+  },
+  "capture": {
+    "platform": "Android",
+    "emulatorAvd": "Pixel_10a",
+    "debugApplicationId": "com.voiceide.app.debug",
+    "debugActivity": "com.voiceide.app.MainActivity",
+    "size": [
+      1080,
+      2424
+    ],
+    "theme": "dark",
+    "locale": "en",
+    "format": "PNG",
+    "notes": [
+      "Снимать только с локального Android-эмулятора с debug-сборкой com.voiceide.app.debug; телефон пользователя не использовать.",
+      "Перед съёмкой при необходимости можно установить APK: python3 tools/screenshots/gen.py capture --all --apk путь/к/app-debug.apk.",
+      "Пароли и токены вводит только пользователь — прямо в приложении и браузере на эмуляторе; в терминал и репозиторий они не попадают.",
+      "Для входа в GitHub используется device flow самого приложения; подключённый аккаунт должен быть отдельным публичным демо-аккаунтом.",
+      "Пользователь нужен только для входа в приложение и подтверждения GitHub (и, при необходимости, создания пустого репозитория). Дальше агент сам проходит сценарий через ui/tap/type/wait и делает снимок командой snap.",
+      "snap сохраняет снимок только после проверки обязательных маркеров экрана и запрещённых шаблонов; агент дополнительно просматривает готовое изображение глазами."
+    ]
+  },
+  "privacy": {
+    "requireVisualReview": true,
+    "demoDataOnly": true,
+    "rules": [
+      "Только публичные демонстрационные данные: демо-аккаунт VoiceIDE, публичный демо-аккаунт GitHub и публичный тестовый репозиторий из списка workspace.allowedTestRepositories.",
+      "Публичные тестовые репозитории VoiceIDE-Test разрешены и предназначены для съёмки: в них можно создавать ветки, файлы, коммиты и pull request, запускать задачи агента и делать любые другие изменения.",
+      "На скриншотах не должно быть реальных имён, аватаров, email, телефонов, личных аккаунтов, приватных репозиториев, внутренних URL, токенов, ключей, паролей, кодов подтверждения и любых других приватных данных.",
+      "Не допускаются черновые и отладочные данные: пустые/случайные тестовые чаты без осмысленного сценария, локальные адреса (localhost, 127.0.0.1, 10.0.2.2), тестовые письма, логи и отладочные баннеры.",
+      "Статус approved ставит генератор после проверки маркеров экрана и запрещённых шаблонов; агент дополнительно просматривает снимок перед публикацией.",
+      "Если для экрана нужна авторизация, пользователь входит сам в приложении на эмуляторе; его пароль не запрашивается и не хранится."
+    ],
+    "forbiddenPatterns": [
+      "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "\\b(?:localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)\\b",
+      "https?://[^\\s]*(?:localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)",
+      "\\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\\b",
+      "\\bgithub_pat_[A-Za-z0-9_]{20,}\\b",
+      "\\bsk-[A-Za-z0-9_-]{20,}\\b",
+      "(?i)bearer\\s+[A-Za-z0-9._-]{20,}",
+      "(?i)\\b(?:password|passwd|secret|token)\\s*[:=]\\s*\\S+"
+    ]
+  },
+  "workspace": {
+    "allowedTestRepositories": [
+      "itmagelab/VoiceIDE-Test"
+    ],
+    "allowedActions": [
+      "Создавать в тестовом репозитории ветки, файлы, коммиты и pull request.",
+      "Запускать задачи агента и доводить их до Review и Pull request.",
+      "Удалять временные чаты и чистить тестовые артефакты, если они мешают снимку."
+    ],
+    "emptyRepositoryPolicy": "Если подходящего публичного тестового репозитория нет, сначала использовать itmagelab/VoiceIDE-Test. Новый пустой репозиторий создавать только по запросу или после явного подтверждения пользователя."
+  },
+  "screens": [
+    {
+      "id": "chats",
+      "order": 1,
+      "file": "assets/img/01-tasks.png",
+      "title": {
+        "ru": "Список чатов",
+        "en": "Chat list"
+      },
+      "route": "/chats",
+      "appScreen": "ChatsScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть экран Chats. Показать 3–4 нейтральных демо-чата: один без проекта, один с открытым PR и несколько завершённых. В фильтре проектов должен быть только публичный демо-проект; пустые и тестовые чаты убрать.",
+      "content": [
+        "Заголовок Chats и кнопки действий в шапке",
+        "Фильтры All projects и демо-проект",
+        "Карточки чатов со статусом Idle и меткой PR у одного из них",
+        "Нижняя системная навигация Android"
+      ],
+      "verify": {
+        "allText": [
+          "Chats",
+          "All projects"
+        ],
+        "anyText": [
+          "VoiceIDE-Test"
+        ]
+      },
+      "placements": [
+        "hero.main",
+        "gallery.1",
+        "og-image",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.tasks",
+        "caption": "screens.1.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "0c261076ded9afe661382b9315013b70b00165ba5cbd384ec9da0baedffb611d"
+    },
+    {
+      "id": "new-task",
+      "order": 2,
+      "file": "assets/img/02-new-task.png",
+      "title": {
+        "ru": "Новый чат",
+        "en": "New chat"
+      },
+      "route": "/",
+      "appScreen": "NewChatScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE"
+      },
+      "scenario": "Открыть экран New chat в тёмной теме. Поле ввода пустое, клавиатура скрыта, проект не выбран или выбран публичный демо-проект, модель — публичная модель по умолчанию, режим Build.",
+      "content": [
+        "Заголовок New chat и иконки меню и настроек",
+        "Подсказка What are we building? и чипы примеров задач",
+        "Кнопка Select project",
+        "Композер с микрофоном, выбором модели, Skills и режимом Build"
+      ],
+      "verify": {
+        "allText": [
+          "VoiceIDE"
+        ],
+        "anyText": [
+          "What are we building?",
+          "Describe a chat",
+          "Select project"
+        ]
+      },
+      "placements": [
+        "gallery.2",
+        "og-image",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.newTask",
+        "caption": "screens.2.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "158a9aeaddf9ef59c7db9f1a26b9f3c944b7c16100608ec569d23ec8e86f52e1"
+    },
+    {
+      "id": "task-chat",
+      "order": 3,
+      "file": "assets/img/03-task-chat.png",
+      "title": {
+        "ru": "Чат с агентом",
+        "en": "Agent chat"
+      },
+      "route": "/chat/:chatId",
+      "appScreen": "ChatScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть демо-чат с завершённой задачей: агент сообщает о готовых изменениях в нейтральном публичном демо-репозитории. Внизу должны быть Commit и кнопка Review с числом изменённых файлов.",
+      "content": [
+        "Заголовок демо-чата и статус Idle",
+        "Сообщение пользователя с нейтральной задачей",
+        "Ответ агента с итогом работы и списком проверок",
+        "Панель проекта и ветки, кнопки Commit и Review",
+        "Композер для продолжения работы"
+      ],
+      "verify": {
+        "allText": [
+          "Commit",
+          "Review"
+        ],
+        "anyText": [
+          "Ask for changes",
+          "VoiceIDE"
+        ]
+      },
+      "placements": [
+        "gallery.3",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.chat",
+        "caption": "screens.3.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "36d8b28a597a03c4e7e1fae9eda02887f4f5eb1f3497e073714b369573e5d297"
+    },
+    {
+      "id": "review-diff",
+      "order": 4,
+      "file": "assets/img/04-review-diff.png",
+      "title": {
+        "ru": "Проверка изменений",
+        "en": "Review diff"
+      },
+      "route": "/review?chatId=<demo-chat-id>",
+      "appScreen": "ReviewScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть Review для того же демо-чата. Показать один файл README.md с коротким нейтральным diff: заголовок README.md и раздел Usage, без упоминаний тестового проекта. Клавиатура и нижние листы закрыты.",
+      "content": [
+        "Заголовок файла README.md и счётчик 1 of 1",
+        "Статус Modified и счётчики добавленных и удалённых строк",
+        "Diff с нейтральным содержимым",
+        "Кнопки Accept file, Ask for changes и заметки"
+      ],
+      "verify": {
+        "allText": [
+          "Accept file"
+        ],
+        "anyText": [
+          "Ask for changes",
+          "Modified"
+        ]
+      },
+      "placements": [
+        "hero.backLeft",
+        "gallery.4",
+        "og-image",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.review",
+        "caption": "screens.4.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "187c609c7e43ef65fef4c2452aa8be26c7149727edefca1d9f999d6e46b990ca"
+    },
+    {
+      "id": "pull-request",
+      "order": 5,
+      "file": "assets/img/05-pull-request.png",
+      "title": {
+        "ru": "Открытый pull request",
+        "en": "Open pull request"
+      },
+      "route": "/chat/:chatId",
+      "appScreen": "ChatScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть демо-чат после создания pull request. В сообщении Pull request is open должна быть ссылка на публичный демо-репозиторий, а не на VoiceIDE-Test и не на личный аккаунт. Внизу — демо-проект, ветка и кнопка Checks.",
+      "content": [
+        "Заголовок демо-чата и статус Idle",
+        "Ответ агента о добавленных файлах и проверках",
+        "Карточка Pull request is open с публичной демо-ссылкой",
+        "Кнопки Open и Copy link",
+        "Панель проекта и ветки, кнопка Checks, композер"
+      ],
+      "verify": {
+        "allText": [
+          "Pull request is open"
+        ],
+        "anyText": [
+          "Copy link",
+          "Open"
+        ]
+      },
+      "placements": [
+        "gallery.5",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.pr",
+        "caption": "screens.5.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "4b0beda505590a1d063e701b96ff9a7a89c95973f7fe44ee8e6b56f06660d6bc"
+    },
+    {
+      "id": "new-menu",
+      "order": 6,
+      "file": "assets/img/06-new-menu.png",
+      "title": {
+        "ru": "Новый чат или книга",
+        "en": "New chat or book"
+      },
+      "route": "/chats",
+      "appScreen": "NewChatSheet",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE"
+      },
+      "scenario": "Открыть список чатов и нажать + New. Показать нижний лист выбора: Chat или Book.",
+      "content": [
+        "Заголовок New chat or book",
+        "Пункт Chat: Ask for code changes or commands",
+        "Пункт Book: Dictate and assemble a manuscript"
+      ],
+      "verify": {
+        "allText": [
+          "New chat or book"
+        ],
+        "anyText": [
+          "Ask for code changes",
+          "Dictate and assemble a manuscript"
+        ]
+      },
+      "placements": [
+        "gallery.6",
+        "sitemap"
+      ],
+      "i18n": {
+        "alt": "alt.newMenu",
+        "caption": "screens.6.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "79bc52eba7d3e4c95ced27bd0428cb6ef0d29d31369d0574d23a7fc61c0d1409"
+    },
+    {
+      "id": "new-book",
+      "order": 7,
+      "file": "assets/img/07-new-book.png",
+      "title": {
+        "ru": "Новая книга",
+        "en": "New book"
+      },
+      "route": "/writing/new",
+      "appScreen": "WritingNewScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE"
+      },
+      "scenario": "Открыть экран New book из меню + New → Book. Показать выбор проекта, ветки и модели, а также кнопку Start writing.",
+      "content": [
+        "Заголовок New book и описание структуры Markdown",
+        "Выбор Project, Branch и Model",
+        "Подсказка о потоке диктовок и подтверждении правок",
+        "Кнопка Start writing"
+      ],
+      "verify": {
+        "allText": [
+          "New book"
+        ],
+        "anyText": [
+          "Choose a project",
+          "Start writing",
+          "Branch"
+        ]
+      },
+      "placements": [
+        "gallery.7",
+        "sitemap"
+      ],
+      "i18n": {
+        "alt": "alt.newBook",
+        "caption": "screens.7.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "603b8c93084d520b69ecea2abe87b990626b58e0456c2d1d6d8f0c7b7056ed3a"
+    },
+    {
+      "id": "writing-chat",
+      "order": 8,
+      "file": "assets/img/08-writing-chat.png",
+      "title": {
+        "ru": "Писательский чат",
+        "en": "Writing chat"
+      },
+      "route": "/writing/:chatId",
+      "appScreen": "WritingChatScreen",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть писательский чат с предложенной помощником структурой книги: карточка Book structure, список глав, кнопки Apply structure и Decline, кнопки Stream и Book в шапке.",
+      "content": [
+        "Бейдж Writing, название книги и статус Idle",
+        "Ветка и модель в шапке, кнопки Stream и Book",
+        "Запрос автора и карточка Book structure со статусом Needs your confirmation",
+        "Кнопки Apply structure и Decline",
+        "Композер помощника и кнопка New note"
+      ],
+      "verify": {
+        "allText": [
+          "Book structure"
+        ],
+        "anyText": [
+          "Apply structure",
+          "Needs your confirmation",
+          "Writing"
+        ]
+      },
+      "placements": [
+        "gallery.8",
+        "sitemap",
+        "jsonld",
+        "hero.backRight"
+      ],
+      "i18n": {
+        "alt": "alt.writing",
+        "caption": "screens.8.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "6a0840c54405a73b9825e21a17066fc63f12846fb4fc573e3108e3324a99d0aa"
+    },
+    {
+      "id": "book",
+      "order": 9,
+      "file": "assets/img/09-book.png",
+      "title": {
+        "ru": "Оглавление книги",
+        "en": "Book table of contents"
+      },
+      "route": "/writing/:chatId",
+      "appScreen": "WritingBookSheet",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть лист Book в писательском чате: название книги, главы из выбранной ветки Git, кнопки Add и Close.",
+      "content": [
+        "Заголовок Book и кнопки Add и Close",
+        "Название книги",
+        "Список глав с путями src/*.md",
+        "Подсказка о чтении глав из выбранной ветки Git"
+      ],
+      "verify": {
+        "allText": [
+          "Book"
+        ],
+        "anyText": [
+          "Книга голосом",
+          "Предисловие",
+          "src/chapter-01.md"
+        ]
+      },
+      "placements": [
+        "gallery.9",
+        "sitemap",
+        "jsonld",
+        "og-image"
+      ],
+      "i18n": {
+        "alt": "alt.book",
+        "caption": "screens.9.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "5b50339d292de8ca3a272c1e32b6a3ff0f6ba5c4320fd4dab7c6d0c8613fad8c"
+    },
+    {
+      "id": "chapter",
+      "order": 10,
+      "file": "assets/img/10-chapter.png",
+      "title": {
+        "ru": "Глава книги",
+        "en": "Book chapter"
+      },
+      "route": "/writing/:chatId",
+      "appScreen": "WritingBookSheet",
+      "auth": {
+        "voiceide": "демо-аккаунт VoiceIDE",
+        "github": "публичный демо-аккаунт GitHub, подключённый в приложении"
+      },
+      "scenario": "Открыть главу из оглавления книги: Markdown-текст главы и кнопки Ask AI и Edit.",
+      "content": [
+        "Заголовок главы и путь src/chapter-01.md",
+        "Кнопки Ask AI и Edit",
+        "Текст главы в Markdown"
+      ],
+      "verify": {
+        "allText": [
+          "Ask AI",
+          "Edit"
+        ],
+        "anyText": [
+          "Голос вместо клавиатуры",
+          "src/chapter-01.md"
+        ]
+      },
+      "placements": [
+        "gallery.10",
+        "sitemap",
+        "jsonld"
+      ],
+      "i18n": {
+        "alt": "alt.chapter",
+        "caption": "screens.10.text"
+      },
+      "privacy": {
+        "status": "approved",
+        "reviewedAt": "2026-12-29"
+      },
+      "sha256": "ac9f1cdeadb760ab8f7eb7e88e85650c1379707dec5d05c08a206b44012053f0"
+    }
+  ],
+  "derived": [
+    {
+      "id": "og-image",
+      "file": "assets/img/og-image.png",
+      "title": {
+        "ru": "Обложка для соцсетей",
+        "en": "Social preview"
+      },
+      "size": [
+        1200,
+        630
+      ],
+      "sources": [
+        "chats",
+        "book",
+        "review-diff"
+      ],
+      "generator": "swift tools/make-og-image.swift assets/img",
+      "description": "Собирается из скриншотов chats, book и review-diff; перегенерировать после обновления любого из них.",
+      "sha256": "d485a14dff8e548a376ef71a9bac3be621145f27d1b1c114179e0d9a6b6a65e8"
+    }
+  ],
+  "staticAssets": [
+    {
+      "id": "icon",
+      "file": "assets/img/icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "source": "contrib/release-assets/icon-512.png из основного репозитория VoiceIDE",
+      "sha256": "ed20648b5b9de41ceecdafc4fee40cc836effea5f30f0fbd5cfc9accebbf243f"
+    }
+  ]
+}

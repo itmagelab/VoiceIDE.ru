@@ -4,28 +4,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://voiceide.ru/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://voiceide.ru/assets/img/og-image.png</image:loc>
-      <image:title>VoiceIDE — разработка голосом с телефона</image:title>
-      <image:caption>Обложка VoiceIDE: список чатов, новый чат, чат с агентом, проверка кода и открытый pull request.</image:caption>
+      <image:title>VoiceIDE — код и книги голосом с телефона</image:title>
+      <image:caption>Обложка VoiceIDE: список чатов, новый чат, ревью и писательский чат с книгой.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://voiceide.ru/assets/img/01-tasks.png</image:loc>
       <image:title>Список чатов VoiceIDE</image:title>
-      <image:caption>Чаты с ИИ-агентом в мобильном приложении VoiceIDE: статус работы и открытые pull request.</image:caption>
+      <image:caption>Чаты с ИИ-агентом и писательские чаты с меткой Writing в мобильном приложении VoiceIDE.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://voiceide.ru/assets/img/02-new-task.png</image:loc>
       <image:title>Новый чат в VoiceIDE</image:title>
-      <image:caption>Описание задачи, выбор проекта, модели и режима работы.</image:caption>
+      <image:caption>Описание задачи, выбор проекта, модели, Skills и режима работы.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://voiceide.ru/assets/img/03-task-chat.png</image:loc>
       <image:title>Чат с ИИ-агентом</image:title>
-      <image:caption>Результат работы ИИ-агента в чате и переход к проверке изменений кнопкой Review.</image:caption>
+      <image:caption>Результат работы ИИ-агента в чате, кнопка Commit и переход к проверке изменений.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://voiceide.ru/assets/img/04-review-diff.png</image:loc>
@@ -36,6 +36,31 @@
       <image:loc>https://voiceide.ru/assets/img/05-pull-request.png</image:loc>
       <image:title>Открытый pull request</image:title>
       <image:caption>Открытый pull request, который создал агент, и продолжение работы в том же чате.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://voiceide.ru/assets/img/06-new-menu.png</image:loc>
+      <image:title>Новый чат или книга</image:title>
+      <image:caption>Меню + New в VoiceIDE: создать обычный чат или книгу.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://voiceide.ru/assets/img/07-new-book.png</image:loc>
+      <image:title>Новая книга в VoiceIDE</image:title>
+      <image:caption>Создание книги: выбор репозитория, ветки и модели, рукопись в Markdown в Git.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://voiceide.ru/assets/img/08-writing-chat.png</image:loc>
+      <image:title>Писательский чат</image:title>
+      <image:caption>Помощник предлагает структуру книги, изменения применяются только после подтверждения.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://voiceide.ru/assets/img/09-book.png</image:loc>
+      <image:title>Оглавление книги</image:title>
+      <image:caption>Оглавление книги: главы читаются из выбранной ветки Git.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://voiceide.ru/assets/img/10-chapter.png</image:loc>
+      <image:title>Глава книги</image:title>
+      <image:caption>Чтение, ручное редактирование Markdown и передача главы помощнику кнопкой Ask AI.</image:caption>
     </image:image>
   </url>
 </urlset>

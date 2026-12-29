@@ -247,7 +247,7 @@ let imageDir = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "ass
 
 guard
     let tasksShot = loadImage("\(imageDir)/01-tasks.png"),
-    let newTaskShot = loadImage("\(imageDir)/02-new-task.png"),
+    let bookShot = loadImage("\(imageDir)/09-book.png"),
     let reviewShot = loadImage("\(imageDir)/04-review-diff.png")
 else {
     fatalError("cannot load screenshots from \(imageDir)")
@@ -255,7 +255,7 @@ else {
 let left = 44.0
 
 // Плашка над заголовком.
-let badge = "Задача → План → Правки → Pull Request"
+let badge = "Голосом — код, правки, книги"
 let badgeWidth = drawLine(badge, monoBold, fg1, x: 0, baseline: -1000) + 34
 fillRoundRect(
     CGRect(x: left, y: 62, width: badgeWidth, height: 32),
@@ -268,12 +268,12 @@ ctx.fillEllipse(in: CGRect(x: left + 16, y: 73, width: 10, height: 10))
 drawLine(badge, monoBold, fg1, x: left + 34, baseline: 83)
 
 // Заголовок.
-drawLine("Пишите код голосом", sansBold, fg, x: left, baseline: 168)
-drawLine("— прямо с телефона.", sansBold, orange, x: left, baseline: 224)
+drawLine("Пишите код и книги", sansBold, fg, x: left, baseline: 158)
+drawLine("голосом — с телефона.", sansBold, orange, x: left, baseline: 214)
 
 // Лид.
 let leadHeight = drawParagraph(
-    "VoiceIDE поручает задачи ИИ-агенту, следит за ходом работы и показывает наглядные изменения по каждому файлу. Код попадает в репозиторий только после вашего одобрения.",
+    "VoiceIDE помогает писать код и книги голосом, показывает, что изменилось, и ничего не отправляет без вашего согласия.",
     sansRegular,
     fg1,
     x: left,
@@ -311,8 +311,8 @@ drawLine(ghostText, sansMedium, fg, x: left + primaryWidth + 32, baseline: butto
 let chips: [(String, CGColor, CGColor, CGColor)] = [
     ("Android 8.0+", color(0xd65d0e), color(0xe5b189), color(0xfbe6cd)),
     ("офлайн-диктовка", color(0x3f7341), color(0xa6c9a7), color(0xdcebd8)),
-    ("полный контроль изменений", color(0x346a6d), color(0x9cc3c5), color(0xd6e7e8)),
-    ("безопасное подключение", color(0x63671a), color(0xc3c772), color(0xe6e7bd)),
+    ("книги и статьи", color(0x8f3f71), color(0xcf9fc0), color(0xf1deea)),
+    ("контроль изменений", color(0x346a6d), color(0x9cc3c5), color(0xd6e7e8)),
 ]
 
 var chipX = left
@@ -348,7 +348,7 @@ drawPhone(
     angle: 0.13
 )
 drawPhone(
-    newTaskShot,
+    bookShot,
     center: CGPoint(x: 890, y: 318),
     width: 300,
     angle: 0
