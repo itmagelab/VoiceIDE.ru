@@ -1,2 +1,2 @@
 /* Единственный источник версии на сайте. Обновляется workflow релиза. */
-window.VOICEIDE_VERSION = '0.58.3';
+window.VOICEIDE_VERSION = '0.60.0';
