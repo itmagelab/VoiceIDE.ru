@@ -2,7 +2,10 @@ name: Publish release
 
 # Публикует APK из приватного релиза VoiceIDE в публичном релизе этого
 # репозитория, обновляет версию на сайте и выкладывает Pages.
-# Запускается уведомлением repository_dispatch из VoiceIDE.
+# Запускается уведомлением repository_dispatch из VoiceIDE, ручным запуском
+# или по расписанию: публикация релиза токеном github-actions[bot] не
+# порождает событие release для других workflow, поэтому раз в 5 минут
+# проверяем последний опубликованный релиз VoiceIDE.
 
 on:
   repository_dispatch:
@@ -10,9 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Тег опубликованного релиза VoiceIDE, например v0.59.0"
-        required: true
+        description: "Тег релиза, например v0.59.0. Пусто — последний опубликованный релиз VoiceIDE"
+        required: false
         type: string
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -26,31 +31,50 @@ jobs:
   publish:
     name: Publish APK and update version
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.release.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Resolve release tag
         id: release
         env:
-          TAG: ${{ github.event.client_payload.tag || inputs.tag }}
-        run: |
-          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Tag '$TAG' is not a v<major>.<minor>.<patch> version."
-            exit 1
-          fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-
-      - name: Download the APK from the private release
-        env:
           GH_TOKEN: ${{ secrets.VOICEIDE_TOKEN }}
-          TAG: ${{ steps.release.outputs.tag }}
-          VERSION: ${{ steps.release.outputs.version }}
+          TAG: ${{ github.event.client_payload.tag || inputs.tag }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::VOICEIDE_TOKEN secret is not configured."
             exit 1
           fi
+          tag="$TAG"
+          manual="false"
+          if [ -n "$tag" ]; then
+            manual="true"
+          else
+            tag="$(gh release list --repo itmagelab/VoiceIDE --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')"
+          fi
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Tag '$tag' is not a v<major>.<minor>.<patch> version."
+            exit 1
+          fi
+          version="${tag#v}"
+          current="$(sed -nE "s/^window\.VOICEIDE_VERSION = '([^']*)';\$/\1/p" assets/version.js)"
+          changed="true"
+          if [ "$manual" = "false" ] && [ "$current" = "$version" ]; then
+            changed="false"
+            echo "Latest published release $tag is already on the site."
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Download the APK from the private release
+        if: steps.release.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.VOICEIDE_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
           mkdir -p incoming
           gh release download "$TAG" --repo itmagelab/VoiceIDE \
             --pattern "voiceide-${VERSION}-arm64-v8a.apk" --dir incoming
@@ -66,6 +90,7 @@ jobs:
           mv "$apk" incoming/voiceide-arm64-v8a.apk
 
       - name: Publish the APK in the public release
+        if: steps.release.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag }}
@@ -79,6 +104,7 @@ jobs:
           gh release upload "$TAG" incoming/voiceide-arm64-v8a.apk --clobber
 
       - name: Update the version on the site
+        if: steps.release.outputs.changed == 'true'
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
@@ -102,9 +128,11 @@ jobs:
           PY
 
       - name: Validate the site
+        if: steps.release.outputs.changed == 'true'
         run: python3 tools/screenshots/gen.py check
 
       - name: Commit the version update
+        if: steps.release.outputs.changed == 'true'
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
@@ -121,6 +149,7 @@ jobs:
   deploy:
     name: Deploy site to GitHub Pages
     needs: publish
+    if: needs.publish.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml
     permissions:
       contents: read
