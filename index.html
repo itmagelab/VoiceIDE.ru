@@ -167,7 +167,7 @@
           "name": "Сколько стоит VoiceIDE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Приложение бесплатное: APK можно скачать на сайте. Для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub."
+            "text": "Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub."
           }
         },
         {
@@ -225,6 +225,14 @@
             "@type": "Answer",
             "text": "Управлять приложением голосом в чате команд, присылать уведомления о готовых планах и изменениях, подключать навыки для агента и выбирать ветку проекта."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Как получить доступ к публичному демо-серверу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Доступ к публичному демо-серверу выдаётся по токенам. Запросите токены у автора: напишите в Телеграм @iTmagelab или на почту i@itmage.ru, затем укажите их в приложении."
+          }
         }
       ]
     }
@@ -269,7 +277,7 @@
         <button type="button" class="lang-btn" data-lang-set="ru" aria-pressed="true">RU</button>
         <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn-primary btn-sm" href="#install" data-i18n="cta.get">Как подключить</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/itmagelab/VoiceIDE.ru/releases/latest/download/voiceide-arm64-v8a.apk" data-i18n="hero.cta.primary">Скачать APK</a>
     </div>
   </div>
 </header>
@@ -286,9 +294,13 @@
         </h1>
         <p class="lead" data-i18n="hero.lead">VoiceIDE помогает писать код и книги голосом, показывает, что изменилось, и ничего не отправляет без вашего согласия.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/itmagelab/VoiceIDE.ru/releases/latest/download/voiceide-arm64-v8a.apk" data-i18n="hero.cta.primary">Скачать APK</a>
+          <a class="btn btn-primary btn-lg" href="https://github.com/itmagelab/VoiceIDE.ru/releases/latest/download/voiceide-arm64-v8a.apk">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="hero.cta.primary">Скачать APK</span>
+          </a>
           <a class="btn btn-ghost" href="#screens" data-i18n="hero.cta.secondary">Смотреть скриншоты</a>
         </div>
+        <p class="hero-download" data-i18n="hero.download">APK · версия v{version} · Android 8.0+ · arm64-v8a</p>
         <ul class="hero-facts">
           <li><span class="chip chip-orange">Android 8.0+</span></li>
           <li><span class="chip chip-aqua" data-i18n="hero.fact1">офлайн-диктовка</span></li>
@@ -550,15 +562,46 @@
     <div class="container">
       <header class="section-head">
         <p class="section-kicker" data-i18n="install.kicker">Запуск</p>
-        <h2 data-i18n="install.title">Демо-сервер или свой</h2>
-        <p class="section-lead" data-i18n="install.lead">Начните работу за пару минут: используйте наш демонстрационный сервер или запустите собственный.</p>
+        <h2 data-i18n="install.title">Скачайте APK и выберите сервер</h2>
+        <p class="section-lead" data-i18n="install.lead">Установите приложение на телефон, запросите токены для публичного демо-сервера у автора или запустите свой сервер.</p>
       </header>
+
+      <article class="download-card" data-reveal>
+        <div class="download-main">
+          <img class="download-icon" src="assets/img/icon-512.png" width="72" height="72" alt="" aria-hidden="true">
+          <div class="download-copy">
+            <p class="download-label" data-i18n="download.label">Приложение для Android</p>
+            <h3 class="download-title">
+              <span data-i18n="download.title">Скачайте VoiceIDE</span>
+              <span class="download-version">v<span data-version></span></span>
+            </h3>
+            <p class="download-text" data-i18n="download.text">APK-файл для Android 8.0 и новее с процессором arm64-v8a. Установите его на телефон и откройте приложение.</p>
+          </div>
+        </div>
+        <div class="download-action">
+          <a class="btn btn-primary btn-lg" href="https://github.com/itmagelab/VoiceIDE.ru/releases/latest/download/voiceide-arm64-v8a.apk">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="download.cta">Скачать APK</span>
+          </a>
+          <a class="download-link" href="https://github.com/itmagelab/VoiceIDE.ru/releases" data-i18n="download.releases">Все версии на GitHub</a>
+        </div>
+        <dl class="download-facts">
+          <div><dt data-i18n="download.fact.version">Версия</dt><dd>v<span data-version></span></dd></div>
+          <div><dt data-i18n="download.fact.android">Система</dt><dd>Android 8.0+</dd></div>
+          <div><dt data-i18n="download.fact.abi">Процессор</dt><dd>arm64-v8a</dd></div>
+          <div><dt data-i18n="download.fact.format">Формат</dt><dd>APK</dd></div>
+        </dl>
+      </article>
 
       <div class="install-grid">
         <article class="panel" data-reveal>
           <h3 class="panel-title" data-i18n="install.a.title">Публичный демо-сервер</h3>
-          <p data-i18n="install.a.text">Идеально для быстрого знакомства. Оцените возможности приложения мгновенно, без настройки серверов.</p>
-          <a class="btn btn-primary" href="https://github.com/itmagelab/VoiceIDE.ru/releases/latest/download/voiceide-arm64-v8a.apk" data-i18n="install.a.cta">Скачать APK</a>
+          <p data-i18n="install.a.text">Доступ к демо-серверу открывается по токенам. Запросите токены у автора, чтобы попробовать приложение без настройки собственного сервера.</p>
+          <p class="panel-hint" data-i18n="install.a.hint">Напишите в Телеграм или на почту — автор выдаст токены и подскажет, как указать их в приложении.</p>
+          <div class="panel-actions">
+            <a class="btn btn-primary" href="https://t.me/iTmagelab" data-i18n="install.a.cta">Запросить токены</a>
+            <a class="panel-contact" href="mailto:i@itmage.ru">i@itmage.ru</a>
+          </div>
         </article>
 
         <article class="panel panel-dark" data-reveal>
@@ -581,14 +624,10 @@ podman compose up --detach</pre>
           <li><strong data-i18n="install.req.android">Смартфон на Android</strong> <span data-i18n="install.req.1">версии 8.0 или новее с микрофоном.</span></li>
           <li><strong data-i18n="install.req.abi">Современный процессор</strong> <span data-i18n="install.req.2">— поддерживается большинство современных устройств.</span></li>
           <li><strong data-i18n="install.req.github">Аккаунт GitHub</strong> <span data-i18n="install.req.3">— для подключения ваших проектов.</span></li>
+          <li><strong data-i18n="install.req.demo">Токены демо-сервера</strong> <span data-i18n="install.req.5">— запросите у автора, если пользуетесь публичным демо.</span></li>
           <li><strong data-i18n="install.req.llm">Ключ к ИИ-провайдеру</strong> <span data-i18n="install.req.4">— если вы запускаете собственный сервер.</span></li>
         </ul>
       </div>
-
-      <p class="note" data-reveal>
-        <span data-i18n="install.note.a">APK для Android 8.0 и новее с процессором arm64.</span>
-        <span class="note-version" data-i18n="install.note.b">Актуальная версия приложения.</span>
-      </p>
     </div>
   </section>
 
@@ -632,13 +671,13 @@ podman compose up --detach</pre>
       <header class="section-head">
         <p class="section-kicker" data-i18n="faq.kicker">Частые вопросы</p>
         <h2 data-i18n="faq.title">Частые вопросы и ответы</h2>
-        <p class="section-lead" data-i18n="faq.lead">Коротко о стоимости, устройствах, приватности и работе с книгой.</p>
+        <p class="section-lead" data-i18n="faq.lead">Коротко о стоимости, доступе к демо-серверу, устройствах, приватности и работе с книгой.</p>
       </header>
 
       <div class="cards cards-3">
         <article class="card" data-reveal>
           <h3 data-i18n="faq.1.q">Сколько стоит VoiceIDE?</h3>
-          <p data-i18n="faq.1.a">Приложение бесплатное: APK можно скачать на сайте. Для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub.</p>
+          <p data-i18n="faq.1.a">Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.2.q">Какие телефоны поддерживаются?</h3>
@@ -667,6 +706,10 @@ podman compose up --detach</pre>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.8.q">Что ещё умеет VoiceIDE?</h3>
           <p data-i18n="faq.8.a">Управлять приложением голосом в чате команд, присылать уведомления о готовых планах и изменениях, подключать навыки для агента и выбирать ветку проекта.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3 data-i18n="faq.9.q">Как получить доступ к публичному демо-серверу?</h3>
+          <p data-i18n="faq.9.a">Доступ к публичному демо-серверу выдаётся по токенам. Запросите токены у автора: напишите в Телеграм @iTmagelab или на почту i@itmage.ru, затем укажите их в приложении.</p>
         </article>
       </div>
     </div>
@@ -711,7 +754,7 @@ podman compose up --detach</pre>
           <a class="btn btn-primary btn-lg" href="#install" data-i18n="cta.primary">Как подключить</a>
           <a class="btn btn-outline btn-lg" href="https://github.com/itmagelab/VoiceIDE" data-i18n="cta.secondary">Репозиторий на GitHub</a>
         </div>
-        <p class="cta-note" data-i18n="cta.note">Скачайте APK и начните с демо-сервера или запустите свой.</p>
+        <p class="cta-note" data-i18n="cta.note">Скачайте APK, запросите токены для демо-сервера у автора или запустите свой.</p>
       </div>
     </div>
   </section>

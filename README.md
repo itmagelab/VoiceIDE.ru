@@ -121,8 +121,10 @@ GitHub Pages для apex-домена и включите HTTPS в `Settings →
 - `data-lang-block="ru"` / `data-lang-block="en"` — блоки, видимые только на
   одном языке (так сделаны терминальные примеры).
 
-Номер версии в подвале и в блоке «Актуальная версия» меняется в `index.html` и
-в `assets/main.js` (`install.note.b`).
+Номер версии в подвале, в строке под главной кнопкой и в карточке скачивания
+APK берётся из `assets/version.js`: в `index.html` это элементы
+`[data-version]`, а в `assets/main.js` — подстановка `{version}` (ключ
+`hero.download`).
 
 ## Контакты
 

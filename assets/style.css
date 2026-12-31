@@ -284,6 +284,7 @@ a:hover { color: var(--yellow-dim, #b57614); }
 
 .btn-sm { padding: 9px 15px; font-size: .88rem; border-radius: 9px; }
 .btn-lg { padding: 14px 28px; font-size: 1.02rem; }
+.btn-icon { flex: 0 0 auto; }
 
 /* ---------- hero ---------- */
 
@@ -349,6 +350,20 @@ a:hover { color: var(--yellow-dim, #b57614); }
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
+}
+
+.hero-download {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+  padding: 7px 12px;
+  border: 1px solid var(--bg2);
+  border-radius: 8px;
+  background: var(--bg-hard);
+  color: var(--fg1);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  line-height: 1.4;
 }
 
 .hero-facts {
@@ -432,6 +447,7 @@ a:hover { color: var(--yellow-dim, #b57614); }
 .cards > *,
 .gallery > *,
 .install-grid > *,
+.download-card > *,
 .footer-grid > *,
 .panel > * {
   min-width: 0;
@@ -707,6 +723,116 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
 
 /* ---------- install ---------- */
 
+.download-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px 32px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 30px 32px 26px;
+  background: var(--bg-hard);
+  border: var(--border);
+  border-top: 4px solid var(--orange-b);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.download-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.download-icon {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+  box-shadow: 0 3px 0 var(--bg2);
+}
+
+.download-label {
+  color: var(--orange);
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.download-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.download-version {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--d-bg0);
+  color: var(--d-fg);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.download-text {
+  margin-top: 8px;
+  max-width: 58ch;
+  color: var(--fg2);
+  font-size: .96rem;
+}
+
+.download-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.download-link {
+  color: var(--fg2);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  text-decoration: underline;
+  text-decoration-color: var(--bg3);
+  text-underline-offset: 3px;
+}
+.download-link:hover { color: var(--orange); }
+
+.download-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px dashed var(--bg3);
+}
+
+.download-facts dt {
+  color: var(--fg3);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.download-facts dd {
+  margin: 2px 0 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
 .install-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -727,7 +853,27 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
 
 .panel-title { font-size: 1.24rem; }
 .panel p { color: var(--fg2); font-size: .97rem; }
+.panel .panel-hint { color: var(--fg3); font-size: .88rem; }
 .panel .btn { align-self: flex-start; margin-top: auto; }
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: auto;
+}
+.panel .panel-actions .btn { margin-top: 0; }
+
+.panel-contact {
+  color: var(--fg3);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  text-decoration: underline;
+  text-decoration-color: var(--bg3);
+  text-underline-offset: 3px;
+}
+.panel-contact:hover { color: var(--orange); }
 
 .panel-dark {
   background: var(--d-bg0);
@@ -784,7 +930,7 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 10px 24px;
 }
 .req-list li { position: relative; padding-left: 26px; color: var(--fg2); font-size: .93rem; }
@@ -797,18 +943,6 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
   font-weight: 700;
 }
 .req-list strong { color: var(--fg); font-weight: 600; }
-
-.note {
-  margin-top: 20px;
-  padding: 16px 20px;
-  border-left: 4px solid var(--yellow);
-  background: #f9efd3;
-  border-radius: 0 10px 10px 0;
-  color: var(--fg1);
-  font-size: .95rem;
-}
-.note-version { display: block; margin-top: 4px; color: var(--fg3); font-family: var(--font-mono); font-size: .84rem; }
-.note-link { display: inline-block; margin-top: 8px; font-weight: 600; }
 
 /* ---------- кнопка «наверх» ---------- */
 
@@ -973,12 +1107,22 @@ html[lang="en"] [data-lang-block="ru"] { display: none; }
   .footer-brand { grid-column: 1 / -1; }
 }
 
+@media (max-width: 760px) {
+  .download-card { grid-template-columns: 1fr; padding: 24px; }
+  .download-action { align-items: flex-start; }
+  .download-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .section { padding: 60px 0; }
   .brand-tag { display: none; }
   .header-actions .btn { display: none; }
   .cta-box { padding: 40px 22px; }
+  .download-main { flex-direction: column; gap: 14px; }
+  .download-action { width: 100%; }
+  .download-action .btn { width: 100%; }
+  .hero-download { font-size: .74rem; }
   .hero-facts { gap: 6px; }
   .gallery { gap: 20px 14px; }
   .shot {
