@@ -1,5 +1,11 @@
 /* VoiceIDE landing: переключатель RU/EN, появление блоков, копирование команд. */
 
+const VERSION = window.VOICEIDE_VERSION || '';
+
+function withVersion(value) {
+  return typeof value === 'string' ? value.replaceAll('{version}', VERSION) : value;
+}
+
 const I18N = {
   ru: {
     'doc.title': 'VoiceIDE — код и книги голосом с телефона',
@@ -96,8 +102,8 @@ const I18N = {
     'install.req.3': '— для подключения ваших проектов.',
     'install.req.4': '— если вы запускаете собственный сервер.',
     'install.note.a': 'Приложение находится в стадии закрытого тестирования. Напишите автору, чтобы получить ссылку на скачивание.',
-    'install.note.b': 'Актуальная версия — v0.56.0.',
-    'install.note.releases': 'Скачать последнюю версию на GitHub',
+    'install.note.b': 'Актуальная версия — v{version}.',
+    'install.note.releases': 'Скачать APK',
     'privacy.kicker': 'Безопасность',
     'privacy.title': 'Конфиденциальность по умолчанию',
     'privacy.1.title': 'Защита данных',
@@ -275,8 +281,8 @@ const I18N = {
     'install.req.3': '— to connect your projects.',
     'install.req.4': '— if you run your own server.',
     'install.note.a': 'The app is in closed beta testing. Write to the author to get a download link.',
-    'install.note.b': 'Current version — v0.56.0.',
-    'install.note.releases': 'Download the latest version on GitHub',
+    'install.note.b': 'Current version — v{version}.',
+    'install.note.releases': 'Download APK',
     'privacy.kicker': 'Security',
     'privacy.title': 'Private by default',
     'privacy.1.title': 'Data protection',
@@ -374,6 +380,35 @@ function initialLang() {
   return nav && !nav.startsWith('ru') ? 'en' : DEFAULT_LANG;
 }
 
+/* --- версия из assets/version.js --- */
+
+function applyVersion() {
+  if (!VERSION) return;
+
+  document.querySelectorAll('[data-version]').forEach((el) => {
+    el.textContent = VERSION;
+  });
+
+  const ld = document.querySelector('script[type="application/ld+json"]');
+  if (!ld) return;
+  try {
+    const data = JSON.parse(ld.textContent);
+    const walk = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach(walk);
+        return;
+      }
+      if (node['@type'] === 'SoftwareApplication') node.softwareVersion = VERSION;
+      Object.values(node).forEach(walk);
+    };
+    walk(data);
+    ld.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    /* некорректный JSON-LD не должен ломать страницу */
+  }
+}
+
 function applyLang(lang) {
   const dict = I18N[lang] || I18N[DEFAULT_LANG];
   const root = document.documentElement;
@@ -382,7 +417,7 @@ function applyLang(lang) {
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = dict[el.dataset.i18n];
-    if (value !== undefined) el.textContent = value;
+    if (value !== undefined) el.textContent = withVersion(value);
   });
 
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
@@ -510,4 +545,5 @@ document.querySelectorAll('[data-copy]').forEach((block) => {
   });
 });
 
+applyVersion();
 applyLang(initialLang());

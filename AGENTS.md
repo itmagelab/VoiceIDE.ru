@@ -136,8 +136,8 @@ python3 tools/screenshots/gen.py snap pull-request
    `I18N.en` в `assets/main.js`.
 3. Для `og-image.png` генератор запускает `swift tools/make-og-image.swift
    assets/img`; на машине без Swift выполните вручную.
-4. Обновите `lastmod` в `sitemap.xml`, а при релизе — версию в `index.html`,
-   `assets/main.js` и JSON-LD.
+4. Обновите `lastmod` в `sitemap.xml`. Версия сайта хранится только в
+   `assets/version.js` и обновляется workflow релиза автоматически.
 5. Запустите `python3 tools/screenshots/gen.py check` (перед релизом, когда
    все снимки подтверждены, — `check --strict`) и просмотрите изменения.
 6. Workflow публикации сам запускает `check` перед сборкой сайта; сами

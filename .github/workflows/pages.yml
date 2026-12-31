@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -20,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # при вызове из workflow релиза github.sha указывает на коммит до
+          # обновления версии, поэтому забираем актуальную ветку
+          ref: ${{ github.ref_name }}
 
       - name: Validate screenshots manifest
         run: python3 tools/screenshots/gen.py check
@@ -32,7 +37,7 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html .nojekyll CNAME robots.txt sitemap.xml _site/
-          cp assets/style.css assets/main.js _site/assets/
+          cp assets/style.css assets/main.js assets/version.js _site/assets/
           cp -R assets/img _site/assets/
 
       - uses: actions/upload-pages-artifact@v3

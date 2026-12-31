@@ -1,0 +1,128 @@
+name: Publish release
+
+# Публикует APK из приватного релиза VoiceIDE в публичном релизе этого
+# репозитория, обновляет версию на сайте и выкладывает Pages.
+# Запускается уведомлением repository_dispatch из VoiceIDE.
+
+on:
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Тег опубликованного релиза VoiceIDE, например v0.59.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# публикацию релиза нельзя отменять на середине
+concurrency:
+  group: release-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish APK and update version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: release
+        env:
+          TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Tag '$TAG' is not a v<major>.<minor>.<patch> version."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Download the APK from the private release
+        env:
+          GH_TOKEN: ${{ secrets.VOICEIDE_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::VOICEIDE_TOKEN secret is not configured."
+            exit 1
+          fi
+          mkdir -p incoming
+          gh release download "$TAG" --repo itmagelab/VoiceIDE \
+            --pattern "voiceide-${VERSION}-arm64-v8a.apk" --dir incoming
+          gh release download "$TAG" --repo itmagelab/VoiceIDE \
+            --pattern checksums.txt --dir incoming
+          apk="incoming/voiceide-${VERSION}-arm64-v8a.apk"
+          expected="$(grep -E "voiceide-${VERSION}-arm64-v8a\.apk$" incoming/checksums.txt | awk '{print $1}')"
+          actual="$(sha256sum "$apk" | awk '{print $1}')"
+          if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
+            echo "::error::Checksum mismatch for $apk."
+            exit 1
+          fi
+          mv "$apk" incoming/voiceide-arm64-v8a.apk
+
+      - name: Publish the APK in the public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "VoiceIDE $VERSION" \
+              --notes "APK VoiceIDE $VERSION для Android (arm64-v8a)."
+          fi
+          gh release upload "$TAG" incoming/voiceide-arm64-v8a.apk --clobber
+
+      - name: Update the version on the site
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import re
+
+          version = os.environ["VERSION"]
+          path = pathlib.Path("assets/version.js")
+          text = path.read_text(encoding="utf-8")
+          updated, count = re.subn(
+              r"^window\.VOICEIDE_VERSION = '[^']*';$",
+              f"window.VOICEIDE_VERSION = '{version}';",
+              text,
+              flags=re.MULTILINE,
+          )
+          if count != 1:
+              raise SystemExit("assets/version.js: version line not found")
+          path.write_text(updated, encoding="utf-8")
+          PY
+
+      - name: Validate the site
+        run: python3 tools/screenshots/gen.py check
+
+      - name: Commit the version update
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if git diff --quiet; then
+            echo "Version is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/version.js
+          git commit -m "docs(release): $TAG"
+          git push
+
+  deploy:
+    name: Deploy site to GitHub Pages
+    needs: publish
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
