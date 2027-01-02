@@ -190,6 +190,7 @@
         ]
       },
       "placements": [
+        "how.preview",
         "gallery.3",
         "sitemap",
         "jsonld"

@@ -167,7 +167,7 @@
           "name": "Сколько стоит VoiceIDE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub."
+            "text": "Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для работы с проектами понадобится аккаунт GitHub."
           }
         },
         {
@@ -192,14 +192,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что нужно для своего сервера?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, HTTPS настраивается автоматически."
           }
         },
         {
@@ -334,7 +326,7 @@
       <header class="section-head">
         <p class="section-kicker" data-i18n="how.kicker">Простой сценарий</p>
         <h2 data-i18n="how.title">Пять шагов от идеи до готового PR</h2>
-        <p class="section-lead" data-i18n="how.lead">ИИ-агент пишет код в изолированном окружении. Изменения отправляются только по вашей команде./p>
+        <p class="section-lead" data-i18n="how.lead">ИИ-агент пишет код в изолированном окружении. Изменения отправляются только по вашей команде.</p>
       </header>
 
       <div class="how-grid">
@@ -376,44 +368,13 @@
           </li>
         </ol>
 
-        <div class="terminal-wrap" data-reveal>
-          <div class="terminal" role="img" data-i18n-attr="aria-label:a11y.terminal" aria-label="Пример сессии в терминале">
-            <div class="terminal-bar">
-              <span class="tl-dot tl-red"></span>
-              <span class="tl-dot tl-yellow"></span>
-              <span class="tl-dot tl-green"></span>
-              <span class="terminal-title">voiceide · itmagelab/VoiceIDE</span>
+        <div class="how-preview" data-reveal>
+          <div class="phone how-phone">
+            <div class="phone-screen">
+              <img src="assets/img/03-task-chat.png" width="1080" height="2424" loading="lazy" decoding="async" data-i18n-alt="alt.chat" alt="Чат с агентом: результат работы и проверка изменений">
             </div>
-            <pre class="terminal-body" data-lang-block="ru"><span class="c-prompt">$</span> voiceide task new --dictate
-<span class="c-ok">✓</span> распознано: «добавь экран настроек сервера»
-
-<span class="c-prompt">$</span> voiceide task run --mode plan
-<span class="c-ok">✓</span> план готов · <span class="c-num">3</span> файла · <span class="c-num">2</span> проверки
-
-<span class="c-prompt">$</span> voiceide task run --mode build
-<span class="c-ok">✓</span> сборка завершена · <span class="c-add">+128</span> <span class="c-del">−14</span>
-
-<span class="c-prompt">$</span> voiceide review --accept-all
-<span class="c-ok">✓</span> все файлы приняты
-
-<span class="c-prompt">$</span> voiceide pr create
-<span class="c-ok">✓</span> pull request <span class="c-num">#42</span> → master</pre>
-            <pre class="terminal-body" data-lang-block="en"><span class="c-prompt">$</span> voiceide task new --dictate
-<span class="c-ok">✓</span> heard: "add a server settings screen"
-
-<span class="c-prompt">$</span> voiceide task run --mode plan
-<span class="c-ok">✓</span> plan ready · <span class="c-num">3</span> files · <span class="c-num">2</span> checks
-
-<span class="c-prompt">$</span> voiceide task run --mode build
-<span class="c-ok">✓</span> build finished · <span class="c-add">+128</span> <span class="c-del">−14</span>
-
-<span class="c-prompt">$</span> voiceide review --accept-all
-<span class="c-ok">✓</span> all files accepted
-
-<span class="c-prompt">$</span> voiceide pr create
-<span class="c-ok">✓</span> pull request <span class="c-num">#42</span> → master</pre>
           </div>
-          <p class="terminal-note" data-i18n="how.note">Можно сначала обсудить план, а потом запустить написание кода в один клик.</p>
+          <p class="how-preview-note" data-i18n="how.note">Можно сначала обсудить план, а потом запустить написание кода в один клик.</p>
         </div>
       </div>
     </div>
@@ -562,8 +523,8 @@
     <div class="container">
       <header class="section-head">
         <p class="section-kicker" data-i18n="install.kicker">Запуск</p>
-        <h2 data-i18n="install.title">Скачайте APK и выберите сервер</h2>
-        <p class="section-lead" data-i18n="install.lead">Установите приложение на телефон, запросите токены для публичного демо-сервера у автора или запустите свой сервер.</p>
+        <h2 data-i18n="install.title">Скачайте APK и начните работу</h2>
+        <p class="section-lead" data-i18n="install.lead">Установите приложение на телефон и запросите токены для публичного демо-сервера у автора.</p>
       </header>
 
       <article class="download-card" data-reveal>
@@ -596,25 +557,12 @@
       <div class="install-grid">
         <article class="panel" data-reveal>
           <h3 class="panel-title" data-i18n="install.a.title">Публичный демо-сервер</h3>
-          <p data-i18n="install.a.text">Доступ к демо-серверу открывается по токенам. Запросите токены у автора, чтобы попробовать приложение без настройки собственного сервера.</p>
+          <p data-i18n="install.a.text">Доступ к демо-серверу открывается по токенам. Запросите токены у автора, чтобы начать работу в приложении.</p>
           <p class="panel-hint" data-i18n="install.a.hint">Напишите в Телеграм или на почту — автор выдаст токены и подскажет, как указать их в приложении.</p>
           <div class="panel-actions">
             <a class="btn btn-primary" href="https://t.me/iTmagelab" data-i18n="install.a.cta">Запросить токены</a>
             <a class="panel-contact" href="mailto:i@itmage.ru">i@itmage.ru</a>
           </div>
-        </article>
-
-        <article class="panel panel-dark" data-reveal>
-          <h3 class="panel-title" data-i18n="install.b.title">Свой сервер</h3>
-          <p data-i18n="install.b.text">Вы можете развернуть серверную часть на своем оборудовании одной Docker-командой. Потребуется свой домен и открытые порты.</p>
-          <div class="code" data-copy="code-deploy">
-            <button type="button" class="copy-btn" data-i18n="a11y.copy">Копировать</button>
-<pre>git clone git@github.com:itmagelab/VoiceIDE.git
-cd VoiceIDE
-cp .env.example .env      <span data-i18n="install.code.comment"># настройки и ключи</span>
-podman compose up --detach</pre>
-          </div>
-          <p class="panel-hint" data-i18n="install.b.hint">Локальный сервер доступен на порту 8080, а для внешних подключений автоматически настраивается безопасное соединение.</p>
         </article>
       </div>
 
@@ -624,8 +572,7 @@ podman compose up --detach</pre>
           <li><strong data-i18n="install.req.android">Смартфон на Android</strong> <span data-i18n="install.req.1">версии 8.0 или новее с микрофоном.</span></li>
           <li><strong data-i18n="install.req.abi">Современный процессор</strong> <span data-i18n="install.req.2">— поддерживается большинство современных устройств.</span></li>
           <li><strong data-i18n="install.req.github">Аккаунт GitHub</strong> <span data-i18n="install.req.3">— для подключения ваших проектов.</span></li>
-          <li><strong data-i18n="install.req.demo">Токены демо-сервера</strong> <span data-i18n="install.req.5">— запросите у автора, если пользуетесь публичным демо.</span></li>
-          <li><strong data-i18n="install.req.llm">Ключ к ИИ-провайдеру</strong> <span data-i18n="install.req.4">— если вы запускаете собственный сервер.</span></li>
+          <li><strong data-i18n="install.req.demo">Токены демо-сервера</strong> <span data-i18n="install.req.5">— запросите у автора, чтобы начать работу.</span></li>
         </ul>
       </div>
     </div>
@@ -677,7 +624,7 @@ podman compose up --detach</pre>
       <div class="cards cards-3">
         <article class="card" data-reveal>
           <h3 data-i18n="faq.1.q">Сколько стоит VoiceIDE?</h3>
-          <p data-i18n="faq.1.a">Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub.</p>
+          <p data-i18n="faq.1.a">Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для работы с проектами понадобится аккаунт GitHub.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.2.q">Какие телефоны поддерживаются?</h3>
@@ -690,10 +637,6 @@ podman compose up --detach</pre>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.4.q">Может ли ИИ изменить код без моего ведома?</h3>
           <p data-i18n="faq.4.a">Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения.</p>
-        </article>
-        <article class="card" data-reveal>
-          <h3 data-i18n="faq.5.q">Что нужно для своего сервера?</h3>
-          <p data-i18n="faq.5.a">Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, HTTPS настраивается автоматически.</p>
         </article>
         <article class="card" data-reveal>
           <h3 data-i18n="faq.6.q">Как скачать и установить приложение?</h3>
@@ -720,7 +663,7 @@ podman compose up --detach</pre>
       <header class="section-head">
         <p class="section-kicker" data-i18n="contacts.kicker">Связь</p>
         <h2 data-i18n="contacts.title">Контакты</h2>
-        <p class="section-lead" data-i18n="contacts.lead">Вопросы по установке, настройке сервера и поддержке — пишите напрямую: в Телеграм, на почту или позвоните.</p>
+        <p class="section-lead" data-i18n="contacts.lead">Вопросы по установке, подключению и поддержке — пишите напрямую: в Телеграм, на почту или позвоните.</p>
       </header>
 
       <div class="contacts-grid">
@@ -749,12 +692,12 @@ podman compose up --detach</pre>
     <div class="container">
       <div class="cta-box" data-reveal>
         <h2 data-i18n="cta.title">Опишите задачу или главу голосом</h2>
-        <p data-i18n="cta.text">Подключите VoiceIDE к своему проекту и пишите код или книгу на ходу. План, генерация, ревью, правки глав и публикация — в едином интерфейсе./p>
+        <p data-i18n="cta.text">Подключите VoiceIDE к своему проекту и пишите код или книгу на ходу. План, генерация, ревью, правки глав и публикация — в едином интерфейсе.</p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="#install" data-i18n="cta.primary">Как подключить</a>
           <a class="btn btn-outline btn-lg" href="https://github.com/itmagelab/VoiceIDE" data-i18n="cta.secondary">Репозиторий на GitHub</a>
         </div>
-        <p class="cta-note" data-i18n="cta.note">Скачайте APK, запросите токены для демо-сервера у автора или запустите свой.</p>
+        <p class="cta-note" data-i18n="cta.note">Скачайте APK и запросите токены для демо-сервера у автора.</p>
       </div>
     </div>
   </section>
@@ -771,7 +714,7 @@ podman compose up --detach</pre>
           <span class="brand-tag" data-i18n="footer.tag">Код и книги голосом с телефона</span>
         </span>
       </a>
-      <p class="footer-copy" data-i18n="footer.copy">Голосовая разработка и книги: от идеи до готового pull request и рукописи./p>
+      <p class="footer-copy" data-i18n="footer.copy">Голосовая разработка и книги: от идеи до готового pull request и рукописи.</p>
     </div>
     <nav class="footer-col" data-i18n-attr="aria-label:a11y.sections" aria-label="Разделы">
       <h2 class="footer-head" data-i18n="footer.col1">Разделы</h2>

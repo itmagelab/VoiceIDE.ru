@@ -31,7 +31,7 @@
   --orange: #d65d0e;
   --orange-b: #fe8019;
 
-  /* gruvbox dark (панели и терминал) */
+  /* gruvbox dark (тёмные акценты) */
   --d-bg0: #282828;
   --d-bg1: #3c3836;
   --d-bg2: #504945;
@@ -530,58 +530,24 @@ a:hover { color: var(--yellow-dim, #b57614); }
 .step h3 { font-size: 1.04rem; margin-bottom: 5px; }
 .step p { color: var(--fg2); font-size: .95rem; }
 
-.terminal-wrap { position: sticky; top: 96px; }
-
-.terminal {
-  background: var(--d-bg0);
-  border: 1px solid var(--d-bg2);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-}
-
-.terminal-bar {
+.how-preview {
+  position: sticky;
+  top: 96px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 11px 15px;
-  background: var(--d-bg1);
-  border-bottom: 1px solid var(--d-bg2);
+  gap: 16px;
 }
 
-.tl-dot { width: 11px; height: 11px; border-radius: 50%; }
-.tl-red { background: var(--red-b); }
-.tl-yellow { background: var(--yellow-b); }
-.tl-green { background: var(--green-b); }
-
-.terminal-title {
-  margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: .76rem;
-  color: var(--d-fg-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.how-phone {
+  width: min(290px, 82%);
+  transform: rotate(1.5deg);
+  transition: transform .25s ease;
 }
+.how-preview:hover .how-phone { transform: rotate(0) translateY(-4px); }
 
-.terminal-body {
-  margin: 0;
-  padding: 18px 18px 22px;
-  font-family: var(--font-mono);
-  font-size: .84rem;
-  line-height: 1.85;
-  color: var(--d-fg);
-  overflow-x: auto;
-}
-
-.c-prompt { color: var(--blue-b); }
-.c-ok { color: var(--green-b); }
-.c-num { color: var(--yellow-b); }
-.c-add { color: var(--green); }
-.c-del { color: var(--red-b); }
-
-.terminal-note {
-  margin-top: 14px;
+.how-preview-note {
+  max-width: 34ch;
   font-size: .88rem;
   color: var(--fg3);
   text-align: center;
@@ -835,7 +801,8 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
 
 .install-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
   gap: 22px;
   align-items: start;
 }
@@ -874,47 +841,6 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
   text-underline-offset: 3px;
 }
 .panel-contact:hover { color: var(--orange); }
-
-.panel-dark {
-  background: var(--d-bg0);
-  border-color: var(--d-bg2);
-}
-.panel-dark .panel-title { color: var(--d-fg); }
-.panel-dark p { color: var(--d-fg-dim); }
-.panel-dark .panel-hint { font-size: .87rem; color: var(--d-fg-dim); }
-
-.code {
-  position: relative;
-  background: var(--d-bg0);
-  border: 1px solid var(--d-bg2);
-  border-radius: 10px;
-  padding: 16px 16px 14px;
-  overflow-x: auto;
-}
-
-.code pre {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: .82rem;
-  line-height: 1.8;
-  color: var(--d-fg);
-}
-
-.copy-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-family: var(--font-mono);
-  font-size: .72rem;
-  color: var(--d-fg-dim);
-  background: var(--d-bg1);
-  border: 1px solid var(--d-bg2);
-  border-radius: 6px;
-  padding: 3px 9px;
-  cursor: pointer;
-}
-.copy-btn:hover { color: var(--d-fg); border-color: var(--d-fg-dim); }
-.copy-btn.is-done { color: var(--d-bg0); background: var(--green-b); border-color: var(--green-b); }
 
 .requirements {
   margin-top: 22px;
@@ -1075,10 +1001,7 @@ a.contact-value:hover { color: var(--orange); border-bottom-color: transparent; 
 
 .made-mark { color: var(--orange); flex: 0 0 auto; }
 
-/* ---------- language blocks & reveal ---------- */
-
-html[lang="ru"] [data-lang-block="en"] { display: none; }
-html[lang="en"] [data-lang-block="ru"] { display: none; }
+/* ---------- reveal ---------- */
 
 .js [data-reveal] {
   opacity: 0;
@@ -1098,7 +1021,7 @@ html[lang="en"] [data-lang-block="ru"] { display: none; }
   .phone-main { width: min(268px, 78%); }
   .phone-back { display: none; }
   .how-grid { grid-template-columns: 1fr; }
-  .terminal-wrap { position: static; }
+  .how-preview { position: static; }
   .shot {
     flex-basis: calc((100% - 22px) / 2);
     max-width: calc((100% - 22px) / 2);

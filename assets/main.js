@@ -1,4 +1,4 @@
-/* VoiceIDE landing: переключатель RU/EN, появление блоков, копирование команд. */
+/* VoiceIDE landing: переключатель RU/EN и появление блоков. */
 
 const VERSION = window.VOICEIDE_VERSION || '';
 
@@ -14,9 +14,6 @@ const I18N = {
     'a11y.lang': 'Язык сайта',
     'a11y.sections': 'Разделы',
     'a11y.project': 'Проект',
-    'a11y.terminal': 'Пример работы в терминале',
-    'a11y.copy': 'Копировать',
-    'a11y.copied': 'Скопировано',
     'a11y.toTop': 'Наверх',
     'gh.ribbon': 'Проект на GitHub',
     'gh.label': 'VoiceIDE',
@@ -84,8 +81,8 @@ const I18N = {
     'screens.4.text': 'Проверка изменений по файлам.',
     'screens.5.text': 'Открытый pull request и продолжение работы.',
     'install.kicker': 'Запуск',
-    'install.title': 'Скачайте APK и выберите сервер',
-    'install.lead': 'Установите приложение на телефон, запросите токены для публичного демо-сервера у автора или запустите свой сервер.',
+    'install.title': 'Скачайте APK и начните работу',
+    'install.lead': 'Установите приложение на телефон и запросите токены для публичного демо-сервера у автора.',
     'download.label': 'Приложение для Android',
     'download.title': 'Скачайте VoiceIDE',
     'download.text': 'APK-файл для Android 8.0 и новее с процессором arm64-v8a. Установите его на телефон и откройте приложение.',
@@ -96,24 +93,18 @@ const I18N = {
     'download.fact.abi': 'Процессор',
     'download.fact.format': 'Формат',
     'install.a.title': 'Публичный демо-сервер',
-    'install.a.text': 'Доступ к демо-серверу открывается по токенам. Запросите токены у автора, чтобы попробовать приложение без настройки собственного сервера.',
+    'install.a.text': 'Доступ к демо-серверу открывается по токенам. Запросите токены у автора, чтобы начать работу в приложении.',
     'install.a.hint': 'Напишите в Телеграм или на почту — автор выдаст токены и подскажет, как указать их в приложении.',
     'install.a.cta': 'Запросить токены',
-    'install.b.title': 'Свой сервер',
-    'install.b.text': 'Вы можете развернуть серверную часть на своем оборудовании одной Docker-командой. Потребуется свой домен и открытые порты.',
-    'install.b.hint': 'Локальный сервер доступен на порту 8080, а для внешних подключений автоматически настраивается безопасное соединение.',
-    'install.code.comment': '# настройки и ключи',
     'install.req.title': 'Что нужно для старта',
     'install.req.android': 'Смартфон на Android',
     'install.req.abi': 'Современный процессор',
     'install.req.github': 'Аккаунт GitHub',
-    'install.req.llm': 'Ключ к ИИ-провайдеру',
     'install.req.1': 'версии 8.0 или новее с микрофоном.',
     'install.req.2': '— поддерживается большинство современных устройств.',
     'install.req.3': '— для подключения ваших проектов.',
     'install.req.demo': 'Токены демо-сервера',
-    'install.req.5': '— запросите у автора, если пользуетесь публичным демо.',
-    'install.req.4': '— если вы запускаете собственный сервер.',
+    'install.req.5': '— запросите у автора, чтобы начать работу.',
     'privacy.kicker': 'Безопасность',
     'privacy.title': 'Конфиденциальность по умолчанию',
     'privacy.1.title': 'Защита данных',
@@ -132,20 +123,18 @@ const I18N = {
     'faq.title': 'Частые вопросы и ответы',
     'faq.lead': 'Коротко о стоимости, доступе к демо-серверу, устройствах, приватности и работе с книгой.',
     'faq.1.q': 'Сколько стоит VoiceIDE?',
-    'faq.1.a': 'Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для своего сервера понадобятся ключ ИИ-провайдера и аккаунт GitHub.',
+    'faq.1.a': 'Приложение бесплатное: APK можно скачать на сайте. Для публичного демо-сервера запросите токены у автора, а для работы с проектами понадобится аккаунт GitHub.',
     'faq.2.q': 'Какие телефоны поддерживаются?',
     'faq.2.a': 'Android 8.0 или новее. Подойдёт почти любой современный смартфон с микрофоном.',
     'faq.3.q': 'Можно ли диктовать без интернета?',
     'faq.3.a': 'Да. Скачайте голосовую модель один раз — дальше распознавание работает без интернета. Сеть нужна только для ИИ и GitHub.',
     'faq.4.q': 'Может ли ИИ изменить код без моего ведома?',
     'faq.4.a': 'Нет. Агент работает в изолированном окружении, а коммит, ветка и pull request создаются только после вашего подтверждения.',
-    'faq.5.q': 'Что нужно для своего сервера?',
-    'faq.5.a': 'Свой домен, открытые порты и Docker или Podman. Установка занимает одну команду, HTTPS настраивается автоматически.',
     'faq.6.q': 'Как скачать и установить приложение?',
     'faq.6.a': 'Скачайте APK кнопкой на главной или в разделе «Запуск», установите на Android 8.0 и новее и откройте приложение. Если нужна помощь — контакты в разделе «Контакты».',
     'contacts.kicker': 'Связь',
     'contacts.title': 'Контакты',
-    'contacts.lead': 'Вопросы по установке, настройке сервера и поддержке — пишите напрямую: в Телеграм, на почту или позвоните.',
+    'contacts.lead': 'Вопросы по установке, подключению и поддержке — пишите напрямую: в Телеграм, на почту или позвоните.',
     'contacts.tg.label': 'Телеграм',
     'contacts.tg.value': '@iTmagelab',
     'contacts.tg.hint': 'Самый быстрый способ связи — напишите в Телеграм.',
@@ -160,7 +149,7 @@ const I18N = {
     'cta.text': 'VoiceIDE напишет код, поможет собрать книгу и покажет изменения. Вы решаете, что отправить.',
     'cta.primary': 'Как подключить',
     'cta.secondary': 'Репозиторий на GitHub',
-    'cta.note': 'Скачайте APK, запросите токены для демо-сервера у автора или запустите свой.',
+    'cta.note': 'Скачайте APK и запросите токены для демо-сервера у автора.',
     'footer.tag': 'Код и книги голосом с телефона',
     'footer.copy': 'Код и книги голосом: от идеи до результата.',
     'footer.col1': 'Разделы',
@@ -205,9 +194,6 @@ const I18N = {
     'a11y.lang': 'Site language',
     'a11y.sections': 'Sections',
     'a11y.project': 'Project',
-    'a11y.terminal': 'Example of work in the terminal',
-    'a11y.copy': 'Copy',
-    'a11y.copied': 'Copied',
     'a11y.toTop': 'Back to top',
     'gh.ribbon': 'Project on GitHub',
     'gh.label': 'VoiceIDE',
@@ -275,8 +261,8 @@ const I18N = {
     'screens.4.text': 'Reviewing changes file by file.',
     'screens.5.text': 'An open pull request and the chat to continue.',
     'install.kicker': 'Get started',
-    'install.title': 'Download the APK and pick a server',
-    'install.lead': 'Install the app on your phone, request tokens for the public demo server from the author, or run your own server.',
+    'install.title': 'Download the APK and get started',
+    'install.lead': 'Install the app on your phone and request tokens for the public demo server from the author.',
     'download.label': 'Android app',
     'download.title': 'Download VoiceIDE',
     'download.text': 'APK file for Android 8.0 or newer with an arm64-v8a processor. Install it on your phone and open the app.',
@@ -287,24 +273,18 @@ const I18N = {
     'download.fact.abi': 'Processor',
     'download.fact.format': 'Format',
     'install.a.title': 'Public demo server',
-    'install.a.text': 'The demo server is available by tokens. Request tokens from the author to try the app without setting up your own server.',
+    'install.a.text': 'The demo server is available by tokens. Request tokens from the author to start using the app.',
     'install.a.hint': 'Message in Telegram or email — the author will issue tokens and explain how to enter them in the app.',
     'install.a.cta': 'Request tokens',
-    'install.b.title': 'Your own server',
-    'install.b.text': 'You can deploy the server side on your own hardware with a single Docker command. You will need your own domain and open ports.',
-    'install.b.hint': 'The local server runs on port 8080, and a secure connection is set up automatically for external access.',
-    'install.code.comment': '# settings and keys',
     'install.req.title': 'What you need to start',
     'install.req.android': 'An Android phone',
     'install.req.abi': 'A modern processor',
     'install.req.github': 'A GitHub account',
-    'install.req.llm': 'An AI provider key',
     'install.req.1': 'version 8.0 or newer with a microphone.',
     'install.req.2': '— most modern devices are supported.',
     'install.req.3': '— to connect your projects.',
     'install.req.demo': 'Demo server tokens',
-    'install.req.5': '— request them from the author if you use the public demo.',
-    'install.req.4': '— if you run your own server.',
+    'install.req.5': '— request them from the author to get started.',
     'privacy.kicker': 'Security',
     'privacy.title': 'Private by default',
     'privacy.1.title': 'Data protection',
@@ -323,20 +303,18 @@ const I18N = {
     'faq.title': 'Frequently asked questions',
     'faq.lead': 'The short answers about pricing, demo access, devices, privacy, and writing books.',
     'faq.1.q': 'How much does VoiceIDE cost?',
-    'faq.1.a': 'The app is free: download the APK on this site. For the public demo server, request tokens from the author; for your own server, you need an AI provider key and a GitHub account.',
+    'faq.1.a': 'The app is free: download the APK on this site. For the public demo server, request tokens from the author; to work with projects, you will need a GitHub account.',
     'faq.2.q': 'Which phones are supported?',
     'faq.2.a': 'Android 8.0 or newer. Almost any modern phone with a microphone will work.',
     'faq.3.q': 'Can I dictate without the internet?',
     'faq.3.a': 'Yes. Download the voice model once, and recognition works offline after that. You only need the internet for the AI and GitHub.',
     'faq.4.q': 'Can the AI change my code without asking?',
     'faq.4.a': 'No. The agent works in an isolated environment, and commits, branches, and pull requests are created only after you confirm.',
-    'faq.5.q': 'What do I need for my own server?',
-    'faq.5.a': 'Your own domain, open ports, and Docker or Podman. Installation takes one command, and HTTPS is set up automatically.',
     'faq.6.q': 'How do I download and install the app?',
     'faq.6.a': 'Download the APK from the button on the main page or in the Get started section, install it on Android 8.0 or newer, and open the app. If you need help, see the Contacts section.',
     'contacts.kicker': 'Get in touch',
     'contacts.title': 'Contacts',
-    'contacts.lead': 'Questions about installation, setting up the server, or support — write on Telegram, email us, or call.',
+    'contacts.lead': 'Questions about installation, getting connected, or support — write on Telegram, email us, or call.',
     'contacts.tg.label': 'Telegram',
     'contacts.tg.value': '@iTmagelab',
     'contacts.tg.hint': 'The fastest way to get an answer — write on Telegram.',
@@ -351,7 +329,7 @@ const I18N = {
     'cta.text': 'VoiceIDE writes the code, helps shape your book, and shows what changed. You decide what to send.',
     'cta.primary': 'Get started',
     'cta.secondary': 'Repository on GitHub',
-    'cta.note': 'Download the APK, request demo server tokens from the author, or run your own.',
+    'cta.note': 'Download the APK and request demo server tokens from the author.',
     'footer.tag': 'Code and books by voice from your phone',
     'footer.copy': 'Code and books by voice: from idea to result.',
     'footer.col1': 'Sections',
@@ -545,29 +523,6 @@ if (toTop) {
     if (brand) brand.focus({ preventScroll: true });
   });
 }
-
-/* --- копирование команд развёртывания --- */
-
-document.querySelectorAll('[data-copy]').forEach((block) => {
-  const button = block.querySelector('.copy-btn');
-  const code = block.querySelector('pre');
-  if (!button || !code) return;
-
-  button.addEventListener('click', async () => {
-    const dict = I18N[document.documentElement.lang] || I18N[DEFAULT_LANG];
-    try {
-      await navigator.clipboard.writeText(code.textContent.trim());
-      button.textContent = dict['a11y.copied'];
-      button.classList.add('is-done');
-    } catch (err) {
-      button.textContent = code.textContent.trim().split('\n')[0];
-    }
-    setTimeout(() => {
-      button.textContent = dict['a11y.copy'];
-      button.classList.remove('is-done');
-    }, 1800);
-  });
-});
 
 applyVersion();
 applyLang(initialLang());
